@@ -1,0 +1,30 @@
+{
+  "title": "Fifty Machine-Checked Omni-Domain Discoveries for Erdős Problem #142: Zero-Mathlib Lean 4.35.0 Formalizations Across Six Structural Pillars",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-14",
+  "description": "Preprint (not peer reviewed). Erdős Problem #142 remains OPEN. Machine-checked zero-Mathlib Lean 4.35.0 formalization of fifty distinct mathematical discoveries (D01–D50) across six structural pillars (40/50 strictly choice-free; 0 sorry, 0 custom axioms, 0 native_decide; 16 non-vacuity witnesses; 12 formal adversarial counterexamples; audited across 5 ABI-compatible independent C++ and Rust Lean 4.35.0 kernels plus 4/4 live tamper tests), independent exact-arithmetic Python oracle and 65/65 pytest suite, four 300-DPI figures, and clean-room verified 16-page AMS-LaTeX monograph.",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, WA, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "Erdos Problem 142",
+    "Szemeredi theorem",
+    "progression-free sets",
+    "Behrend construction",
+    "Gowers uniformity",
+    "Ruzsa triangle inequality",
+    "symplectic polar spaces",
+    "simplicial independence complexes",
+    "Lean 4",
+    "formal verification",
+    "zero-Mathlib"
+  ],
+  "notes": "Preprint (Not Peer Reviewed). Erdős Problem #142 remains OPEN; no asymptotic resolution of r_k(N) is claimed. AI-assisted proof engineering and typesetting (Google Antigravity / Gemini) under human direction by Alexander Stephen Donahue is transparently disclosed in paper/main.tex and LIMITATIONS.md. Local lean4lean.exe nightly-vs-release .olean ABI mismatch is honestly documented in LIMITATIONS.md; all modules pass 5/5 ABI-compatible independent kernels (lean, leanchecker-paranoid, con-leche, con-ron, nanoda_bin)."
+}

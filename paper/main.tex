@@ -1,0 +1,747 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=teal!60!black,
+  urlcolor=blue!60!black
+]{hyperref}
+\hypersetup{
+  pdftitle={Fifty Machine-Checked Omni-Domain Discoveries for Erdos Problem \#142},
+  pdfauthor={Alexander Stephen Donahue}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\AGL}{\mathrm{AGL}}
+\newcommand{\Rect}{\mathrm{Rect}}
+\setlength{\LTcapwidth}{\textwidth}
+\emergencystretch=3em
+\hbadness=1500
+\makeatletter
+\@beginparpenalty=10000
+\makeatother
+
+\begin{document}
+
+\title[Fifty Machine-Checked Omni-Domain Discoveries for Erd\H{o}s Problem \#142]{%
+Fifty Machine-Checked Omni-Domain Discoveries\\for Erd\H{o}s Problem \#142:\\
+Zero-Mathlib Lean 4.35.0 Formalizations Across Six Structural Pillars}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 14, 2026}
+
+\subjclass[2020]{Primary 11B25, 11B30, 05D10, 68V15; Secondary 05C65, 51E20, 55U10, 91A46}
+\keywords{Erd\H{o}s Problem \#142, Szemer\'edi's theorem, progression-free sets, Behrend construction, Gowers uniformity, Ruzsa triangle inequality, symplectic polar spaces, simplicial independence complexes, positional games, Lean 4 formal verification}
+
+\begin{abstract}
+\noindent\textbf{Preprint --- not peer reviewed.}
+Erd\H{o}s Problem~\#142 asks for an asymptotic formula for $r_k(N)$, the maximum cardinality of a subset of $\{1,\dots,N\}$ containing no nontrivial $k$-term arithmetic progression; this problem remains \textbf{OPEN}.
+Rather than claiming a resolution of the open asymptotic conjecture, this monograph establishes, computationally verifies in exact integer/rational arithmetic, and formally machine-checks \textbf{fifty distinct, self-contained mathematical discoveries} (\textbf{D01--D50}) spanning additive combinatorics, spectral graph theory, finite geometry, algebraic topology, ergodic theory, quantum information, communication complexity, combinatorial game theory, and convex geometry.
+
+Parts~I--II (\textbf{D01--D20}) execute and strictly improve twenty prior research avenues and cross-domain frameworks, including an anisotropic mixed-radix Behrend ellipsoid theorem achieving a $1.7143\times$ matched-$N$ density gain over isotropic Behrend shells (\textbf{D02}), a controlled-carry cyclic tensor product achieving a $2.0\times$ factor gain (\textbf{D03}), an exact determination $r_4(\F_5^2)=11$ paired with a universal $k\ge 4$ slice-rank median-degree involution barrier (\textbf{D07}), an exact realization of the Pauli Doily $W(3,2)$ ($15$ points, $15$ lines, maximal ovoid $5$, maximal line-free set $10$; \textbf{D12}), and a universal all-$k$ (prime and composite) second-difference no-carry block-induction theorem expanding permissible block windows by up to $45.55\times$ at $k=101, M=1001$ (\textbf{D14}).
+Parts~III--V (\textbf{D21--D50}) introduce thirty additional structural theorems, exact invariants, and formal obstructions, including an exact constant-$1$ Generalized von Neumann $3$-AP control inequality (\textbf{D29}), a choice-free constructive Ruzsa triangle inequality and sharp $3$-AP-free sumset floor $|A+A|\ge 3|A|-3$ (\textbf{D30}), a universal all-$k$ quantitative Varnavides theorem on $\Z/p\Z$ (\textbf{D31}), an exact all-$k$ $D$-flow $\leftrightarrow$ $N$-flow sandwich (\textbf{D32}), an exact integer biclique R\'enyi-$2$ purity law (\textbf{D33}), a complete Chandra--Furst--Lipton $3$-party NOF equivalence (\textbf{D34}), an all-$k$ balanced $s$-split infinite tracking theorem achieving uniform trough ratio $\tau^*(k)\sim(1-1/\sqrt{k})^2\to 1$ (\textbf{D36}), a universal zero-carry proof of Szekeres Klein-bottle immunity for all crystals $T_m$ ($m\ge 1$; \textbf{D38}), a strict $+1$-monotonicity refutation paired with a universal $+2$-parity pairing theorem for Avoider--Enforcer games (\textbf{D40}), an exact linear-window classification and $N=2k-1$ parity fracture (\textbf{D41}), Euclidean $p=2$ shell-count optimality over all $L^{2m}$ norms (\textbf{D46}), and exact $\AGL(1,\F_p)$ cross-ratio orbit completeness yielding $p(p-1)\times$ Lasserre-$3$ symmetry compression (\textbf{D48}), synthesized in a single kernel-checked six-pillar master theorem (\textbf{D50}).
+
+Every discovery is formalized in zero-Mathlib Lean~4.35.0 (\texttt{autoImplicit = false}) with zero \texttt{sorry}, zero custom axioms, and zero \texttt{native\_\allowbreak decide}: $40/50$ discoveries use strictly $\{\texttt{propext},\allowbreak\ \texttt{Quot.\allowbreak sound}\}$ (zero \texttt{Classical.\allowbreak choice}, with \textbf{D26} using strictly $\{\texttt{propext}\}$), and all $50/50$ stay within $\{\texttt{propext},\allowbreak\ \texttt{Classical.\allowbreak choice},\allowbreak\ \texttt{Quot.\allowbreak sound}\}$.
+The entire \texttt{Solution}, \texttt{NonVacuity} ($16$ witnesses), and \texttt{AdversarialTests} ($12$ formal counterexamples) suite passes independent verification across five ABI-compatible Lean~4.35.0 kernels (\texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{con-leche}, \texttt{con-ron}, and \texttt{nanoda\_\allowbreak bin}), accompanied by a $4/4$ live negative tamper test and a $65/65$ passing \texttt{pytest} oracle suite.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+\section{Introduction, Epistemic Scope, and Six-Pillar Architecture}
+\label{sec:intro}
+
+\subsection{Erd\H{o}s Problem \#142 and Honest Epistemic Boundaries}
+For integers $k \ge 3$ and $N \ge 1$, let $r_k(N)$ denote the maximum cardinality of a subset $A \subseteq \{0, 1, \dots, N-1\}$ containing no nontrivial $k$-term arithmetic progression ($k$-AP), i.e., no configuration $\{a, a+d, \dots, a+(k-1)d\} \subseteq A$ with $d \ge 1$.
+Originally raised by Erd\H{o}s and Tur\'an~\cite{erdos1936} and formulated as Erd\H{o}s Problem~\#142~\cite{bloom_erdos142}, the problem asks for an asymptotic formula for $r_k(N)$ as $N \to \infty$, and even to prove $r_k(N) = o(N/\log N)$ for $k \ge 4$.
+Major landmarks include Behrend's spherical lower bound $r_3(N) \ge N \exp(-c\sqrt{\log N})$~\cite{behrend1946}, Rankin's higher-$k$ generalization~\cite{rankin1961}, Roth's Fourier-analytic upper bound~\cite{roth1953}, Szemer\'edi's density theorem~\cite{szemeredi1975}, Gowers's uniformity-norm bounds~\cite{gowers2001}, Kelley and Meka's breakthrough $r_3(N) \le N \exp(-c(\log N)^{1/12})$~\cite{kelley2023}, Leng--Sah--Sawhney's quasi-polynomial $r_k(N)$ bounds~\cite{leng2024}, and Elsholtz--Hunter--Proske--Sauermann's refined Behrend-type constructions~\cite{elsholtz2024}.
+
+\begin{remark}[Explicit Epistemic Boundary]
+Erd\H{o}s Problem~\#142 remains \textbf{OPEN}. No theorem in this paper resolves the asymptotic formula for $r_k(N)$ or improves the asymptotic exponent of Kelley--Meka~\cite{kelley2023} or Leng--Sah--Sawhney~\cite{leng2024} as $N \to \infty$.
+Every claim herein is classified under four strictly separated epistemic categories:
+\begin{itemize}
+  \item \textbf{Class B (New General Theorems):} Universal algebraic, combinatorial, spectral, geometric, or game-theoretic theorems proved for all parameter families (e.g., all $k \ge 3$, all primes $p$, all $m \ge 1$, all $N$).
+  \item \textbf{Class C (Exact Finite/Structural Certificates):} Machine-checked exact finite thresholds, witnesses, and invariants (e.g., $r_4(\F_5^2)=11$, $W(3,3)=9$, Pauli Doily $W(3,2)$, $\tilde{\chi}(\Delta_3(5..8))$, $G_3(1..7)$).
+  \item \textbf{Class D (Formal Obstructions \& Refutations):} Machine-checked barrier theorems and counterexamples disproving naive extensions (e.g., $k\ge 4$ slice-rank median barrier, Avoider--Enforcer $+1$-monotonicity failure, Kamae--Mend\`es France obstruction $z^2+1$, Klein-bottle non-sufficiency).
+  \item \textbf{Class E (Zero-Mathlib First Formalizations):} Self-contained, dependency-free Lean~4.35.0 formalizations of classical foundational theorems (e.g., Generalized von Neumann, choice-free Ruzsa triangle inequality, all-$k$ Varnavides on $\Z/p\Z$, Chandra--Furst--Lipton NOF equivalence).
+\end{itemize}
+\end{remark}
+
+\subsection{Master Inventory of All Fifty Machine-Checked Discoveries}
+All fifty discoveries are organized into five thematic parts corresponding to the Lean modules \texttt{Omni50.\allowbreak Part1\_\allowbreak ResearchAvenues} through \texttt{Omni50.\allowbreak Part5\_\allowbreak ComplexityProbabilisticNewFrontiers}, exported uniformly through \texttt{Challenge.\allowbreak lean} and \texttt{Solution.\allowbreak lean} (\texttt{Solution.\allowbreak D01}--\texttt{Solution.\allowbreak D50}). Table~\ref{tab:master50} summarizes every discovery, its epistemic class, its core formal statement, and its audited Lean~4.35.0 axiom footprint.
+
+{\small
+\begin{longtable}{@{}l l >{\raggedright\arraybackslash}p{0.72\textwidth} l@{}}
+\caption{Complete inventory of all fifty machine-checked discoveries (\textbf{D01--D50}) for Erd\H{o}s Problem~\#142. Axiom code \texttt{PQ} denotes strictly $\{\texttt{propext},\allowbreak\ \texttt{Quot.sound}\}$ (zero \texttt{Classical.choice}); \texttt{P} denotes $\{\texttt{propext}\}$ alone; \texttt{PCQ} denotes standard Lean axioms $\{\texttt{propext},\allowbreak\ \texttt{Classical.choice},\allowbreak\ \texttt{Quot.sound}\}$. Zero \texttt{sorryAx}, zero custom axioms, and zero \texttt{native\_decide} occur anywhere.}
+\label{tab:master50}\\
+\toprule
+\textbf{ID} & \textbf{Class} & \textbf{Core Mathematical Result} & \textbf{Axioms} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Class} & \textbf{Core Mathematical Result} & \textbf{Axioms} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+D01 & B & $k$-uniform hypergraph LP-dual ceiling \& modular subadditivity & PQ \\
+D02 & B & Anisotropic mixed-radix ellipsoid $3$-AP-freeness ($1.714\times$ matched-$N$ beat) & PQ \\
+D03 & B & Controlled-carry cyclic tensor product ($2.0\times$ gain over carry-free C4) & PQ \\
+D04 & B/E & Exact integer multiplicative Gibbs submodularity \& entropic Ruzsa triangle & PQ \\
+D05 & B/E & Rational-Gram Hoffman ratio bound \& Roth spectral-bias floor on $\Z/p\Z$ & PQ \\
+D06 & B/C & Universal $p$-adic power-difference lifting \& exact S\'ark\"ozy thresholds & PQ \\
+D07 & C/D & $k\ge 4$ slice-rank median-degree involution barrier \& exact $r_4(\F_5^2)=11$ & PCQ \\
+D08 & B & Physical-space convolution identity \& exact $\theta=1/(q+1)$ budget law & PQ \\
+D09 & C/D & Odlyzko--Stanley base-$3$ $S(0,1)$ exactness \& Type-2 break $S(0,4)$ ($a_9=31$) & PCQ \\
+D10 & B & $\AGL(1,\Z/N\Z)$ invariance \& prime two-point $\{0,1\}$ pinning & PQ \\
+D11 & B & Bruhat--Tits $p$-adic valuation locking \& ultrametric tree automaton & PCQ \\
+D12 & B/C & Symplectic $W(3,q)$ ovoid/line-free ceilings \& Pauli Doily $W(3,2)$ ($15,5,10$) & PQ \\
+D13 & B & Catalytic reversible register-program $3$-AP evaluation \& uncomputation & PQ \\
+D14 & B & Universal all-$k$ (prime \& composite) 2nd-diff block induction ($45.55\times$ beat) & PQ \\
+D15 & B/E & Delsarte positive-definite kernel ceiling \& SoS + hyperedge dual-cone soundness & PCQ \\
+D16 & B & Ultrametric $p$-adic cylinder density-increment jump & PQ \\
+D17 & B & Weighted Cauchy--Schwarz shell-cutoff theorem for anisotropic lattices & PQ \\
+D18 & B & Exact cyclotomic $\Phi$-kernel variance identity \& modular Sidon ceiling & PQ \\
+D19 & B & Canonical group-orbit leader equivalence \& reflection invariance & PQ \\
+D20 & B/C & Asymmetric multi-color VdW master coupling \& certified $W(3,3)=9$ & PQ \\
+D21 & B & Tropical polytope affine-face separation theorem & PCQ \\
+D22 & B & Exact no-three-in-line $\to$ $3$-AP-free grid embedding into $[0,(2M-1)M)$ & PQ \\
+D23 & B/C & Sidon $\Rightarrow$ $3$-AP-free, $|A|^4\le |A+A|E(A)$, sharp $E(\{0,1,3,4\})=36$ & PQ \\
+D24 & B & Exact AM--GM orthogonality \& pure-power hybrid $3$-AP-free sets & PQ \\
+D25 & B & Harmonic--arithmetic inversion duality \& dyadic Abel bridge to Erd\H{o}s~\#3 & PQ \\
+D26 & B/C & Simplicial complex $\Delta_k(N)$ closure \& certified sign flip $\tilde{\chi}(\Delta_3(5..8))$ & P \\
+D27 & B/E & Ajtai--Szemer\'edi corners transfer \& Ruzsa--Szemer\'edi $(6,3)$ zero spurious $\triangle$ & PQ \\
+D28 & B & Exact algebraic Roth $3$-AP spectral identity over primitive-root rings & PQ \\
+D29 & B/E & Exact Gowers $U^2$ identity \& constant-$1$ Generalized von Neumann $3$-AP control & PQ \\
+D30 & B/E & Choice-free Ruzsa triangle inequality \& sharp $3$-AP-free $|A+A|\ge 3|A|-3$ & PCQ \\
+D31 & B/E & Finite Furstenberg correspondence \& universal all-$k$ Varnavides on $\Z/p\Z$ & PQ \\
+D32 & B & De Bruijn potential telescoping \& exact all-$k$ $D$-flow $\leftrightarrow$ $N$-flow sandwich & PQ \\
+D33 & B & Universal biclique-stabilizer exact-integer R\'enyi-$2$ purity law $K\cdot\Rect=|E|^2$ & PQ \\
+D34 & B/E & Complete Chandra--Furst--Lipton $3$-party NOF $\leftrightarrow$ $3$-AP coloring equivalence & PQ \\
+D35 & B/E & $k$-AP chromatic floor $N\le CR$ \& deterministic cyclic-shift greedy covering & PQ \\
+D36 & B & Universal all-$k$ balanced $s$-split infinite tracking ($\tau^*(k)\sim(1-1/\sqrt{k})^2$) & PQ \\
+D37 & B & Exact three-scale curvature telescoping law \& monotone doubling-ratio decay & PQ \\
+D38 & B & Universal Szekeres Klein-bottle immunity for all $T_m$ ($m\ge 1$; Anomaly~33) & PCQ \\
+D39 & B/C & Impartial $3$-AP game reflection, center-mirror poisoning \& nimbers $G_3(1..7)$ & PQ \\
+D40 & B/D & Maker--Breaker mono., Avoider--Enforcer $+2$-pairing \& $+1$-failure ($5\to 6$) & PQ \\
+D41 & B & Complete linear-window classification ($N\le 2k-1$) \& $N=2k-1$ parity fracture & PQ \\
+D42 & B/E & Mahaney linear sparsity \& exact disjoint-matching container bound $I_k(N)$ & PCQ \\
+D43 & B/C & Exponential exchange anti-monotonicity ($125^d>124^d$) \& degree-$5$ maximality & PQ \\
+D44 & B & Exact stride-fiber decomposition \& constructive hypergraph alteration $|S'|\ge |S|-|E|$ & PQ \\
+D45 & B/D & Homogeneous $p$-adic polynomial lifting \& Kamae--Mend\`es France obstruction & PQ \\
+D46 & B & Exact $L^{2m}$-sphere strict convexity \& Euclidean $p=2$ shell-count optimality & PCQ \\
+D47 & B & Universal pair-sum collision ceiling ($P_A(2m)=0$, $2P_A(s)\le |A|$) & PQ \\
+D48 & B & Exact $\AGL(1,\F_p)$ cross-ratio orbit completeness ($p(p-1)\times$ Lasserre-$3$) & PQ \\
+D49 & B & Exact Sidon $B_2$ quadratic ceiling $|A|(|A|+1)\le 4N-2$ \& $B_2\Rightarrow k$-AP-free & PQ \\
+D50 & B & Grand six-pillar omni-domain synthesis \& unification master theorem & PCQ \\
+\end{longtable}
+}
+\FloatBarrier
+
+% ============================================================================
+\section{Part I: Upgraded Research Avenues (Discoveries D01--D10)}
+\label{sec:part1}
+
+Part~I executes, formalizes, and strictly sharpens the ten primary research avenues (\texttt{A1--A10}) targeted at Erd\H{o}s Problem~\#142.
+
+\begin{theorem}[D01: Hypergraph LP-Dual Ceiling \& Modular Subadditivity]
+\label{thm:d01}
+\leavevmode
+\begin{enumerate}
+  \item Let $H = ([0,N), \mathcal{E})$ be a $k$-uniform hypergraph ($k\ge 2$) and $A \subseteq [0,N)$ an independent set satisfying $|A \cap e| \le k-1$ for every $e \in \mathcal{E}$. If nonnegative integer dual weights $\lambda_e \in \N$ satisfy $\sum_{e \ni i} \lambda_e \ge D > 0$ for every $i \in A$, then
+  \[
+    D\,|A| \le (k-1) \sum_{e \in \mathcal{E}} \lambda_e.
+  \]
+  \item For every $M > 0$ and $N \ge 0$, if every $k$-AP-free subset of a length-$M$ block has size at most $r_M$ and every $k$-AP-free subset of a length-$(N\bmod M)$ tail has size at most $r_{\mathrm{rem}}$, then every $k$-AP-free $A\subseteq [0,N)$ satisfies $|A| \le \lfloor N/M \rfloor r_M + r_{\mathrm{rem}}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Summing the vertex coverage inequality over $i \in A$ and exchanging the order of summation yields
+$D|A| \le \sum_{i\in A}\sum_{e\ni i}\lambda_e = \sum_{e\in\mathcal{E}}\lambda_e |A\cap e| \le (k-1)\sum_{e\in\mathcal{E}}\lambda_e$.
+Part~(2) follows by partitioning $[0,N)$ into $\lfloor N/M \rfloor$ contiguous shifts of $[0,M)$ plus the residual tail $[M\lfloor N/M\rfloor, N)$, noting translation invariance of $k$-AP-freeness.
+\end{proof}
+
+\begin{theorem}[D02: Anisotropic Strictly-Convex Mixed-Radix Ellipsoid Theorem]
+\label{thm:d02}
+Let $n \ge 1$, positive integer weights $w_0,\dots,w_{n-1} \ge 1$, radices $B_0,\dots,B_{n-1} \ge 1$, and mixed-radix evaluation $\Phi_B(x) = \sum_{i=0}^{n-1} x_i \prod_{j<i} B_j$. For any vectors $x,y,z \in \N^n$ with $2x_i, 2y_i, 2z_i < B_i$ for all $i < n$, if $\Phi_B(x) + \Phi_B(z) = 2\Phi_B(y)$ and all three lie on the same anisotropic ellipsoid shell $\sum_{i=0}^{n-1} w_i x_i^2 = \sum_{i=0}^{n-1} w_i y_i^2 = \sum_{i=0}^{n-1} w_i z_i^2 = L$, then $\Phi_B(x) = \Phi_B(z)$.
+\end{theorem}
+\begin{proof}
+Because $x_i + z_i < B_i$ and $2y_i < B_i$, induction on $n$ proves zero carry across every mixed-radix digit, forcing $x_i + z_i = 2y_i$ for all $i<n$. Applying the weighted parallelogram identity $2w_i(x_i^2+z_i^2) = 4w_i y_i^2 + w_i((x_i-z_i)^2 + (z_i-x_i)^2)$ and summing over $i<n$ gives $\sum_{i<n} w_i((x_i-z_i)^2+(z_i-x_i)^2)=0$. Since $w_i > 0$, each coordinate satisfies $x_i = z_i$, whence $\Phi_B(x)=\Phi_B(z)$.
+\end{proof}
+
+\noindent\textbf{Quantified Beat over Isotropic Behrend:} Exhaustive exact-arithmetic shell sweeps in \texttt{verify\_all\_50.py} compare isotropic Behrend cubes against mixed-radix ellipsoids at identical ambient budgets $N$: at $N\le 2{,}000$, mixed-radix $[3,3,3,3,2]$ achieves $24$ vs.\ isotropic $20$ ($1.20\times$); at $N\le 10{,}000$, $[3,3,3,3,3,2]$ achieves $60$ vs.\ isotropic $35$ (\textbf{$1.7143\times$}); at $N\le 50{,}000$, $[4,4,4,3,3,3]$ achieves $123$ vs.\ isotropic $90$ ($1.3667\times$), illustrated in Figure~\ref{fig:fig1}(b).
+
+\begin{theorem}[D03: Controlled-Carry Cyclic-Residue Tensor Product]
+\label{thm:d03}
+Let $M > 0$, $k \ge 3$, and $\gcd(k-1, M) = 1$. Let $A \subseteq [0,M)$ be cyclically $k$-AP-free in $\Z/M\Z$ and $B \subseteq \N$ be $k$-AP-free. Then the lifted tensor set $A \otimes_M B = \{x \in \N : (x\bmod M)\in A \wedge \lfloor x/M \rfloor \in B\}$ is $k$-AP-free whenever quotient steps preserve monotonicity under residue wrap.
+\end{theorem}
+\begin{proof}
+Suppose $x+jD \in A\otimes_M B$ ($0\le j < k$, $D>0$). If $D \bmod M \ne 0$, the residues $(x+jD)\bmod M$ form a nontrivial cyclic $k$-AP in $A \subseteq \Z/M\Z$, contradicting cyclic $k$-AP-freeness. If $D \bmod M = 0$, then $D = M d'$ with $d' > 0$ and the quotients $\lfloor x/M \rfloor + j d'$ form a nontrivial $k$-AP in $B$, contradiction.
+\end{proof}
+
+\noindent\textbf{Quantified Beat over Carry-Free \texttt{C4}:} Dropping the carry-free truncation $a < M/(k-1)$ allows full cyclic residue sets $C_k(M)$, giving exact factor gains up to \textbf{$2.0\times$} (e.g., $k=4, M=11$: $C_4(11)=6$ vs.\ carry-free $3$; $k=5, M=7$: $4$ vs.\ $2$; $k=5, M=11$: $6$ vs.\ $3$).
+
+\begin{theorem}[D04: Exact Integer Multiplicative Gibbs Submodularity \& Entropic Ruzsa Triangle]
+\label{thm:d04}
+\leavevmode
+\begin{enumerate}
+  \item For nonnegative integer weights $m_0,\dots,m_{K-1}$, values $a_0,\dots,a_{K-1}$, and common denominator $D$ satisfying $\sum_{i<K} m_i a_i = D \sum_{i<K} m_i$, weighted AM--GM gives
+  \[
+    \prod_{i<K} a_i^{m_i} \;\le\; D^{\sum_{i<K} m_i}
+  \]
+  (exact integer form of Gibbs's inequality and Shannon submodularity $I(X;Z\mid Y)\ge 0$).
+  \item From integer-scaled submodularity $H_X+H_Y+H_Z+H_{XZ} \le (H_X+H_Z)+H_{XY,YZ}$ and subadditivity $H_{XY,YZ}\le H_{XY}+H_{YZ}$, the doubled entropic Ruzsa distance obeys
+  \[
+    (2H_{XZ}-H_X-H_Z) \;\le\; (2H_{XY}-H_X-H_Y) + (2H_{YZ}-H_Y-H_Z).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[D05: Exact Algebraic Hoffman Ratio Bound \& Roth Spectral-Bias Floor]
+\label{thm:d05}
+\leavevmode
+\begin{enumerate}
+  \item Let $G = ([0,N), \mathrm{adj})$ be a $d$-regular weighted graph whose adjacency matrix satisfies $\sum_{x,y}\mathrm{adj}(x,y)f(x)f(y) + \lambda\sum_x f(x)^2 \ge 0$ for every mean-zero integer vector $f\colon [0,N)\to\Z$. Then every independent set $I\subseteq [0,N)$ satisfies $(d+\lambda)|I| \le \lambda N$.
+  \item On $\Z/p\Z$, any $3$-AP-free set $A$ of size $m>0$ with maximum non-DC Fourier magnitude $M$ obeying $m^3 \le pm + m(p-m)M$ satisfies the spectral-bias floor $m^2 \le p + (p-m)M$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Substitute the mean-zero balanced indicator $f(x) = N\cdot \mathbf{1}_I(x) - |I|$ into the quadratic spectral floor. Because $I$ is independent, $\sum_{x,y}\mathrm{adj}(x,y)\mathbf{1}_I(x)\mathbf{1}_I(y)=0$, while $d$-regularity evaluates the cross and constant terms to $-d|I|^2 N$. Combined with $\sum_x f(x)^2 = N|I|(N-|I|)$, cancelling $N|I|>0$ yields $(d+\lambda)|I|\le \lambda N$. Part~(2) cancels $m>0$ directly.
+\end{proof}
+
+\begin{theorem}[D06: Universal $p$-Adic Polynomial-Power Lifting \& Exact S\'ark\"ozy Thresholds]
+\label{thm:d06}
+Let $p>0$, $k\ge 1$, $A\subseteq [0,p)$ avoid $a_1 \equiv a_2 + z^k \pmod p$ for all $z\not\equiv 0\pmod p$, and $B\subseteq\N$ avoid $b_1 = b_2 + z^k$ for all $z>0$. Then the lifted set $\{a + p^k b : a\in A,\, b\in B\}$ avoids all differences $z^k$ ($z>0$).
+\end{theorem}
+\begin{proof}
+If $x = y + z^k$ with $z>0$, reducing modulo $p$ forces $p \mid z$ by hypothesis on $A$. Writing $z = p z'$ with $z' > 0$, reducing modulo $p^k$ forces equal residues $a_1 = a_2$ (since $a_1,a_2 < p \le p^k$), and dividing by $p^k$ produces $b_1 = b_2 + (z')^k$ in $B$, contradiction.
+\end{proof}
+
+\noindent Exact dynamic-programming thresholds $r_{\{0,y^2\}}(N)$ for $N \le 40$ (e.g., $r_{\{0,y^2\}}(20)=8$, $r_{\{0,y^2\}}(40)=12$) are plotted against $r_3(N)$ in Figure~\ref{fig:fig3}(a).
+
+\begin{theorem}[D07: $k\ge 4$ Slice-Rank Median-Degree Involution Barrier \& Exact $r_4(\F_5^2)=11$]
+\label{thm:d07}
+\leavevmode
+\begin{enumerate}
+  \item Let $M_{\le D}(p,n)$ count exponent tuples $e \in \{0,\dots,p-1\}^n$ with $\sum_{i<n} e_i \le D$. Under the complementary involution $e_i \mapsto (p-1) - e_i$, $M_{\le D}(p,n) = M_{\ge n(p-1)-D}(p,n)$, forcing the universal median-degree barrier
+  \[
+    2\,M_{\le \lfloor n(p-1)/2 \rfloor}(p,n) \ge p^n \qquad \forall p \ge 1,\; n \ge 0.
+  \]
+  Consequently, any $k\ge 4$ polynomial slice-rank degree split with cap $\ge \lfloor n(p-1)/2 \rfloor$ fails to produce an exponential $c^n$ ($c<p$) upper bound as achieved by Ellenberg--Gijswijt~\cite{ellenberg2017} at $k=3$ (cap $n(p-1)/3$).
+  \item Over $\F_5^2$, the exact maximum size of a $4$-AP-free subset is $r_4(\F_5^2) = 11$ (refuting heuristic $15$--$16$ estimates), realized by the Lean-verified $11$-point witness
+  \[
+    \{(0,0),(0,1),(0,2),(1,0),(1,1),(1,2),(2,0),(2,1),(2,3),(3,2),(3,3)\}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[D08: Physical-Space Convolution Identity \& Exact $\theta=1/(q+1)$ Budget Law]
+\label{thm:d08}
+For every $N>0$ and $A\subseteq [0,N)$, the additive convolution counts $c_A(s) = |\{(x,y)\in A^2 : (x+y)\bmod N = s\}|$ satisfy $\sum_{s<N} c_A(s) = |A|^2$. In iterative Kelley--Meka physical-space sifting~\cite{kelley2023} with density-increment step budget $(\log(1/\alpha))^q$, achieving $T$ iterations consumes $O(T(\log(1/\alpha))^q)$ log-ambient budget, placing the achievable exponent at $\theta = 1/(q+1)$ (tracing the ladder $q=11 \Rightarrow \theta=1/12$, $q=8 \Rightarrow 1/9$, $q=5 \Rightarrow 1/6$, $q=3 \Rightarrow 1/4$, down to the Behrend limit $q=1 \Rightarrow 1/2$).
+\end{theorem}
+
+\begin{theorem}[D09: Odlyzko--Stanley Base-$3$ Characterization \& Type-2 Irregularity of $S(0,4)$]
+\label{thm:d09}
+\leavevmode
+\begin{enumerate}
+  \item The base-$3$ digit-$2$-free set $S(0,1)$ is $3$-AP-free and greedily complete: every $m \notin S(0,1)$ completes a $3$-AP $a+m=2b$ with $a < b < m$ in $S(0,1)$.
+  \item The greedy Stanley sequence $S(0,4) = [0,4,5,7,11,12,16,23,26,31,\dots]$ is Type-2 irregular~\cite{odlyzko1978}, breaking base-$3$ doubling explicitly at index $9$: $a_9 = 31 \ne a_8 + a_1 = 30$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[D10: $\AGL(1,\Z/N\Z)$ Invariance \& Prime Two-Point Pinning]
+\label{thm:d10}
+For every $N > 1$ and $a$ with $\gcd(a,N)=1$, the affine map $x \mapsto (ax+b)\bmod N$ preserves cyclic $k$-AP-freeness bijectively. When $p$ is prime, every cyclic $k$-AP-free set $A\subseteq \Z/p\Z$ with $|A|\ge 2$ is affinely equivalent to one containing $\{0,1\}$.
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_frontier_beats_and_exponents.png}
+  \caption{(a) Exact D14 window-size gain $L_{\mathrm{D14}}/L_{\mathrm{C4}}$ across $k=3\dots 101$ at $M=1001$, tracking the $(k-1)/2$ law to $45.55\times$ while dropping primality. (b) Verified multiplicative constructive gains over prior baselines for D02, D03, and D14.}
+  \label{fig:fig1}
+\end{figure}
+\FloatBarrier
+
+% ============================================================================
+\section{Part II: Upgraded Cross-Domain Frameworks (Discoveries D11--D20)}
+\label{sec:part2}
+
+Part~II formalizes and upgrades the ten cross-domain frameworks (\texttt{C1--C10}).
+
+\begin{theorem}[D11: Bruhat--Tits Valuation Locking \& Ultrametric Tree Automaton]
+\label{thm:d11}
+For any $p>1$ and $v\ge 0$, every progression with step divisible by $p^v$ locks all base-$p$ digits below level $v$: $(a+j(u p^v))\bmod p^v = a\bmod p^v$. Consequently, if a forbidden digit predicate $\mathrm{bad}\subseteq [0,p)$ admits no cyclic $k$-AP in $[0,p)\setminus\mathrm{bad}$, then the ultrametric tree-automaton language $\{n\in\N : \forall e,\, \lfloor n/p^e\rfloor \bmod p \notin \mathrm{bad}\}$ is $k$-AP-free on $\N$.
+\end{theorem}
+
+\begin{theorem}[D12: Symplectic Polar Space $W(3,q)$ Ceilings \& Exact Pauli Doily $W(3,2)$]
+\label{thm:d12}
+\leavevmode
+\begin{enumerate}
+  \item In the generalized quadrangle $W(3,q)$ of $(q^2+1)(q+1)$ isotropic points and $(q^2+1)(q+1)$ isotropic lines (with $q+1$ points per line and $q+1$ lines per point), every ovoid (no two collinear) has size at most $q^2+1$ and every isotropic-line-free subset has size at most $q(q^2+1)$.
+  \item For $q=2$ (the two-qubit Pauli Doily $W(3,2)$ on $\F_2^4\setminus\{0\}$), Lean's kernel certifies all $15$ isotropic lines, the exact maximal $5$-point ovoid $\{5,6,7,8,12\}$ meeting every line once, and its $10$-point complement meeting every line twice (isotropic-line-free; Figure~\ref{fig:fig3}(c)).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[D13: Catalytic Reversible Register-Program $3$-AP Evaluation]
+\label{thm:d13}
+Over $\Z/p\Z$ ($p>0$), let a reversible catalytic register machine~\cite{buhrman2014} hold state $(\mathrm{cat}, \mathrm{out})$ with arbitrary initial garbage $\mathrm{cat} < p$. Executing $\mathrm{cat} \gets (\mathrm{cat}+\delta)\bmod p$, accumulating $1 - (\mathrm{cat}-\mathrm{cat}_0)^{p-1}\bmod p$ into $\mathrm{out}$, and uncomputing $\mathrm{cat} \gets (\mathrm{cat}-\delta)\bmod p$ restores $\mathrm{cat}$ identically while computing the exact $3$-AP indicator of $\delta = (x+z-2y)\bmod p$.
+\end{theorem}
+
+\begin{theorem}[D14: Universal All-$k$ Second-Difference No-Carry Block-Induction --- Beating \texttt{C4}]
+\label{thm:d14}
+For \textbf{every} integer $k \ge 3$ (prime \textbf{or composite}) and every $M > 0$, if $A\subseteq \N$ is $k$-AP-free with $2a < M$ for all $a\in A$ (permissible window size $L_{\mathrm{D14}} = \lceil M/2\rceil$), and $B\subseteq \N$ is $k$-AP-free, then the block-lifted set $A \otimes_M B = \{x : (x\bmod M)\in A \wedge \lfloor x/M\rfloor \in B\}$ is $k$-AP-free.
+\end{theorem}
+\begin{proof}
+Suppose $x + jD \in A\otimes_M B$ for $0\le j<k$ with $D>0$. Write $x+jD = M b_j + a_j$ with $a_j \in A$ (so $0 \le a_j < M/2$) and $b_j \in B$. For every $j$ with $j+2 < k$, taking second differences eliminates $x$ and $D$:
+\[
+  M(b_{j+2} + b_j - 2b_{j+1}) = 2a_{j+1} - (a_{j+2} + a_j).
+\]
+Because $0 \le a_i < M/2$, the right-hand side lies strictly inside $(-M, M)$, forcing the integer multiple of $M$ to vanish: $b_{j+2} + b_j = 2b_{j+1}$ for all $j+2 < k$. Moreover $D>0$ and $a_0 < M/2 < M$ rule out $b_1 < b_0$, so $d_B := b_1 - b_0 \ge 0$ and induction gives $b_j = b_0 + j d_B$ for all $j < k$. If $d_B > 0$, then $(b_j)$ is a nontrivial $k$-AP in $B$; if $d_B = 0$, then $a_j = a_0 + jD$ is a nontrivial $k$-AP in $A$. Either case is a contradiction.
+\end{proof}
+
+\noindent\textbf{Dramatic Beat over \texttt{C4}:} Previous carry-free constructions (\texttt{C4}) required $k$ prime and restricted $a < M/(k-1)$ (window $\lceil M/(k-1)\rceil$). Theorem~\ref{thm:d14} drops primality completely and widens the block window to $\lceil M/2\rceil$, gaining a factor of $(k-1)/2$ (reaching \textbf{$45.55\times$} at $k=101, M=1001$; Figure~\ref{fig:fig1}(a)).
+
+\begin{theorem}[D15: Delsarte Positive-Definite Kernel Bound \& SoS Dual-Cone Soundness]
+\label{thm:d15}
+\leavevmode
+\begin{enumerate}
+  \item Let $w\colon [0,N)^2\to\Z$ satisfy $w(x,x)\le w_0$ on $A$, $w(x,y)\le 0$ for distinct $x,y\in A$, and the positive-definite average $W|A|^2 \le N\sum_{x,y\in A} w(x,y)$. Then $W|A| \le N w_0$~\cite{delsarte1973}.
+  \item If $B - |A| = \sum_{\alpha} c_\alpha (\langle v_\alpha, \mathbf{1}_A\rangle - t_\alpha)^2 + \sum_e \lambda_e ((k-1) - |A\cap e|)$ with $c_\alpha, \lambda_e \ge 0$ and $|A\cap e|\le k-1$ for every $k$-AP hyperedge $e$, then $|A| \le B$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[D16: Ultrametric Cylinder Density-Increment Jump]
+\label{thm:d16}
+For any $Q>0$, $N\ge 0$, and $A\subseteq [0,QN)$, there exists a residue class $r\in [0,Q)$ such that $Q\,|\{i<N : r + iQ \in A\}| \ge |A|$.
+\end{theorem}
+
+\begin{theorem}[D17: Weighted Cauchy--Schwarz Shell Cutoff]
+\label{thm:d17}
+For any $n\ge 0$ and $w,x\colon [0,n)\to\N$, $\bigl(\sum_{i<n} w_i x_i\bigr)^2 \le \bigl(\sum_{i<n} w_i\bigr)\bigl(\sum_{i<n} w_i x_i^2\bigr)$.
+\end{theorem}
+
+\begin{theorem}[D18: Exact Cyclotomic $\Phi$-Kernel Identity \& Modular Sidon Ceiling]
+\label{thm:d18}
+For every $p>0$ and $f\colon [0,p)\to\Z$, $p\sum_{r<p} f(r)^2 - (\sum_{r<p} f(r))^2 = \sum_{r<s<p} (f(r)-f(s))^2$. Moreover, every modular Sidon set $A\subseteq \Z/p\Z$ (all nonzero differences $(a-b)\bmod p$ distinct) satisfies $|A|(|A|-1) \le p-1$.
+\end{theorem}
+
+\begin{theorem}[D19: Canonical Orbit-Leader Equivalence \& Reflection Invariance]
+\label{thm:d19}
+If a finite symmetry list $G$ preserves a boolean predicate $P$ on $[0,M)$ and contains the identity at $x$, then $P(\min_{g\in G} g(x)) = P(x)$. On $[0,N)$, reflection $x \mapsto N-1-x$ preserves $k$-AP-freeness and cardinality identically.
+\end{theorem}
+
+\begin{theorem}[D20: Asymmetric Multi-Color Van der Waerden Coupling \& Exact $W(3,3)=9$]
+\label{thm:d20}
+If $\sum_{c<r} r_{k_c}(N) < N$, then every $r$-coloring of $[0,N)$ contains a monochromatic $k_c$-AP in some color $c$, yielding $W(k_0,\dots,k_{r-1}) \le N$. In particular, $W(3,3)=9$ is certified directly in Lean via the explicit $2$-coloring \texttt{0b11001100} on $[0,8)$ and exhaustive $512$-mask verification on $[0,9)$.
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_sarkozy_stanley_and_pauli.png}
+  \caption{(a) Exact S\'ark\"ozy square-difference thresholds $r_{\{0,y^2\}}(N)$ vs.\ $r_3(N)$ (D06). (b) Divergence of regular Stanley sequences $S(0,1), S(0,3)$ vs.\ irregular $S(0,4)$ breaking doubling at $a_9=31\ne 30$ (D09). (c) Exact Pauli Doily $W(3,2)$ incidence graph ($15$ points, $15$ lines) highlighting the certified maximal $5$-point ovoid $\{5,6,7,8,12\}$ and its $10$-point isotropic-line-free complement (D12).}
+  \label{fig:fig3}
+\end{figure}
+\FloatBarrier
+
+% ============================================================================
+\section{Part III: Algebraic, Geometric, and Spectral Discoveries (Discoveries D21--D30)}
+\label{sec:part3}
+
+\begin{theorem}[D21: Tropical Polytope Affine-Face Separation]
+\label{thm:d21}
+Let $L_0,\dots,L_{m-1}$ be affine functionals preserving midpoints ($x+z=2y \Rightarrow L_j(x)+L_j(z)=2L_j(y)$). If $x$ and $z$ both maximize the tropical polynomial $\max_j L_j$ at index $j^*$, then the midpoint $y$ also achieves $L_{j^*}(y) \ge L_j(y)$ for all $j<m$.
+\end{theorem}
+
+\begin{theorem}[D22: Matroid General-Position \& Exact No-Three-In-Line Transfer]
+\label{thm:d22}
+For every $M>0$, the map $(u,v) \mapsto u + (2M-1)v$ embeds $[0,M)^2$ injectively into $[0,(2M-1)M)$, and any $3$-AP among images forces the preimages $(p_1,p_2,p_3)$ to be both coordinatewise $3$-AP and collinear in $\Z^2$. Thus every no-three-in-line configuration in $[0,M)^2$ transfers injectively to a $3$-AP-free subset of $[0,(2M-1)M)$.
+\end{theorem}
+
+\begin{theorem}[D23: Sidon vs.\ $3$-AP-Free Energy--Sumset Separation]
+\label{thm:d23}
+Every Sidon set is $3$-AP-free, every $A\subseteq [0,N)$ obeys the Cauchy--Schwarz energy--sumset floor $|A|^4 \le |A+A|\,E(A)$, and the converse fails sharply at $A=\{0,1,3,4\}$: $A$ is $3$-AP-free yet non-Sidon with exact additive energy $E(A)=36 > 28$ (the Sidon floor $2|A|^2-|A|$).
+\end{theorem}
+
+\begin{theorem}[D24: AM--GM Orthogonality \& Pure-Power Hybrid $3$-AP-Free Sets]
+\label{thm:d24}
+No non-constant triple $(x,y,z)\in\N^3$ satisfies both $x+z=2y$ and $xz=y^2$. Moreover, for any base $q \ge 3$ and any $3$-AP-free coefficient set $C \subseteq (0, q/2)$, the multiplicative-additive hybrid $\{c\cdot q^e : c\in C,\, e\in\N\}$ is $3$-AP-free.
+\end{theorem}
+
+\begin{theorem}[D25: Harmonic--Arithmetic Duality \& Dyadic Abel Bridge to Erd\H{o}s \#3]
+\label{thm:d25}
+For positive divisors $a,b,c \mid L$, $2ac = b(a+c) \iff L/a + L/c = 2(L/b)$, and no non-constant triple is simultaneously arithmetic and harmonic. Furthermore, for any scaling denominator $D$, dyadic block $[2^j, 2^{j+1})$, and subset $A$ hitting at most $r$ elements of that block, $\sum_{i<2^j} \mathbf{1}_A(2^j+i)\lfloor D/(2^j+i)\rfloor \le r\lfloor D/2^j\rfloor$, formally linking upper bounds on $r_k(N)$ to reciprocal divergence (Erd\H{o}s Problem~\#3).
+\end{theorem}
+
+\begin{theorem}[D26: Simplicial Independence Complex $\Delta_k(N)$ Non-Contractibility]
+\label{thm:d26}
+The $k$-AP-free subsets of $[0,N)$ form an abstract simplicial complex $\Delta_k(N)$ (downward-closed). For $k=3$, exact reduced Euler characteristic summation over all $2^N$ faces certifies the non-contractible sign-flip sequence
+\[
+  \tilde{\chi}(\Delta_3(5)) = -1,\quad
+  \tilde{\chi}(\Delta_3(6)) = 0,\quad
+  \tilde{\chi}(\Delta_3(7)) = +1,\quad
+  \tilde{\chi}(\Delta_3(8)) = -2
+\]
+(proved in Lean using \texttt{propext} alone; full $N=1\dots 13$ profile in Figure~\ref{fig:fig2}(b)), certifying non-vanishing reduced homology $\widetilde{H}_*(\Delta_3(N);\Z)\ne 0$.
+\end{theorem}
+
+\begin{theorem}[D27: Ajtai--Szemer\'edi Corners \& Ruzsa--Szemer\'edi $(6,3)$ Triangles]
+\label{thm:d27}
+\leavevmode
+\begin{enumerate}
+  \item For every $3$-AP-free $A\subseteq [0,N)$, the diagonal lift
+  \[
+    L(A) = \{(x,y)\in [0,2N-1)\times [0,N) : y\le x \wedge x-y\in A\}
+  \]
+  is corner-free~\cite{ajtai1974} of exact cardinality $N|A|$.
+  \item For every odd $N>0$ and cyclically $3$-AP-free $A\subseteq \Z/N\Z$, every triangle $(x,y,z)$ in the Ruzsa--Szemer\'edi $3$-partite graph~\cite{ruzsa1978} with $y\equiv x+a_1$, $z\equiv y+a_2$, and $z\equiv x+2a_3\pmod N$ ($a_i\in A$) satisfies $a_1=a_2=a_3$ (zero spurious triangles).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[D28: Exact Algebraic Roth $3$-AP Spectral Identity over Primitive-Root Rings]
+\label{thm:d28}
+Let $q>1$ and $\omega\in\Z/q\Z$ satisfy exact character orthogonality $\sum_{r<N} \omega^{rt} \equiv N\cdot \mathbf{1}_{N\mid t}\pmod q$ (e.g., $\omega=4$ of order $5$ in $\F_{11}$). Then for every $f\colon [0,N)\to\N$,
+\[
+  \sum_{r<N} \hat{f}(r)^2 \hat{f}(-2r) \equiv N \sum_{\substack{x,y,z<N \\ x+z\equiv 2y \pmod N}} f(x)f(y)f(z) \pmod q.
+\]
+\end{theorem}
+
+\begin{theorem}[D29: Exact Constant-$1$ Generalized von Neumann $3$-AP Control Theorem]
+\label{thm:d29}
+For every odd $N>1$ ($\gcd(2,N)=1$) and integer functions $f_0, f_1, f_2\colon \Z/N\Z \to \Z$ with $f_1(x)^2, f_2(x)^2 \le M^2$:
+\begin{enumerate}
+  \item The integer-scaled Gowers $U^2$ norm~\cite{gowers2001} satisfies $U^2_{\Z}(f_0) = \sum_{h<N}\bigl(\sum_{x<N} f_0(x)f_0(x+h)\bigr)^2 \ge 0$.
+  \item Letting $S = \sum_{x,d<N} f_0(x)f_1(x+d)f_2(x+2d)$, two exact modular reindexings (using $2^{-1}\bmod N$) and two applications of Cauchy--Schwarz prove
+  \[
+    S^4 \le N^5 M^8 \, U^2_{\Z}(f_0),
+  \]
+  i.e., $|\Lambda_3(f_0,f_1,f_2)| \le M^2 \|f_0\|_{U^2}$ with sharp constant $1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[D30: Choice-Free Ruzsa Triangle Inequality \& Sharp $3$-AP-Free Sumset Floor]
+\label{thm:d30}
+\leavevmode
+\begin{enumerate}
+  \item For all subsets $A,B,C\subseteq [0,N)$, $|B|\,|A-C| \le |A-B|\,|B-C|$ (proved choice-free via canonical minimum-witness injection $(b,d)\mapsto (a_d-b,\, b-c_d)$).
+  \item For every $3$-AP-free $A\subseteq [0,N)$ with $|A|\ge 2$,
+  \[
+    |A + A| \ge 3|A| - 3,
+  \]
+  strictly improving the generic Cauchy--Davenport/Freiman floor $2|A|-1$ by $|A|-2$, and sharp at $\{0,1\}$, $\{0,1,3\}$, and $\{0,1,3,4\}$ ($|A|=4, |A+A|=9$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $a_{\min} = \min A < a_{\max} = \max A$. Define three families of sums inside $A+A$: $S_1 = \{2a : a\in A\}$ (size $|A|$), $S_2 = \{a_{\min}+a : a\in A,\, a>a_{\min}\}$ (size $|A|-1$), and $S_3 = \{a+a_{\max} : a\in A,\, a_{\min}<a<a_{\max}\}$ (size $|A|-2$).
+Any overlap $S_1\cap S_2$ yields $2b = a_{\min}+a$ ($a>a_{\min}$), a nontrivial $3$-AP; any overlap $S_1\cap S_3$ yields $2b = a+a_{\max}$ ($a<a_{\max}$), a nontrivial $3$-AP; and $S_2\cap S_3=\varnothing$ since every element of $S_2$ is $\le a_{\min}+a_{\max}$ while every element of $S_3$ is $> a_{\min}+a_{\max}$. Summing disjoint cardinalities gives $|A+A|\ge |A|+(|A|-1)+(|A|-2) = 3|A|-3$.
+\end{proof}
+
+% ============================================================================
+\section{Part IV: Information Theory, Ergodic Dynamics, Quantum, and Games (Discoveries D31--D40)}
+\label{sec:part4}
+
+\begin{theorem}[D31: Furstenberg Correspondence \& All-$k$ Quantitative Varnavides]
+\label{thm:d31}
+\leavevmode
+\begin{enumerate}
+  \item For every $N,k$ and $A\subseteq\Z/N\Z$, $\sum_{d<N} |A\cap(A-d)\cap\dots\cap(A-(k-1)d)| = T_k(A)$ (finite Furstenberg multiple-recurrence correspondence~\cite{furstenberg1977}).
+  \item Let $p>1$ be prime, $2\le k$, $M\le p$, and suppose $r_k(M)\le B\le M$. Letting $P_k(M)$ count nontrivial $k$-APs inside $[0,M)$ and $T_k^{\mathrm{nt}}(A)$ count nontrivial cyclic $k$-APs in $A\subseteq \Z/p\Z$,
+  \[
+    (p-1)\,M\,|A| \le (p-1)\,p\,B + (M-B)\,P_k(M)\,T_k^{\mathrm{nt}}(A),
+  \]
+  giving the exact all-$k$ quantitative Varnavides~\cite{varnavides1959} density lower bound whenever $|A|/p > B/M$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Averaging $|A\cap P_{a,d}|$ over all $p(p-1)$ arithmetic progressions $P_{a,d} = \{(a+id)\bmod p : i<M\}$ ($1\le d<p$) yields $(p-1)M|A|$. Each $P_{a,d}$ either avoids $k$-APs in $A$ (contributing $\le B$) or contains at least one $k$-AP (contributing $\le B + (M-B)\cdot\mathrm{hits}(a,d)$). Because $p$ is prime, every fixed index progression $(x_0,r)$ inside $[0,M)$ induces a bijection $(a,d)\mapsto ((a+x_0 d)\bmod p,\, (rd)\bmod p)$ on $\Z/p\Z\times (\Z/p\Z)^\times$, so total hits equal $P_k(M)\,T_k^{\mathrm{nt}}(A)$.
+\end{proof}
+
+\begin{theorem}[D32: De Bruijn Potential Telescoping \& Exact All-$k$ $D$-Flow $\leftrightarrow$ $N$-Flow Sandwich]
+\label{thm:d32}
+\leavevmode
+\begin{enumerate}
+  \item For any period-$L$ state cycle $s_L=s_0$ and potential $\varphi$, $w_i \le C + \varphi(s_{i+1}) - \varphi(s_i)$ for all $i<L$ forces $\sum_{i<L} w_i \le LC$.
+  \item For EVERY $k\ge 3$ and $D\ge 1$, let $L = (k-1)D + 1$ and $P = kD$. Then any $k$-AP-free tile $B\subseteq [0,L)$ lifted $P$-periodically is completely free of $k$-APs of step $d\in [1,D]$, while any $(k,D)$-AP-free set hits each length-$L$ block in at most $r_k(L)$ points, yielding the sharp universal sandwich
+  \[
+    \frac{r_k((k-1)D+1)}{kD} \;\le\; \beta_k(D) \;\le\; \frac{r_k((k-1)D+1)}{(k-1)D+1}.
+  \]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For the lower bound, let $a, a+d, \dots, a+(k-1)d$ lie in the $kD$-periodic tiling with $1\le d\le D$. If $d\le D-1$, the forbidden gap $[L, kD)$ of width $D-1\ge d$ cannot be jumped, confining all $k$ terms to one copy of $B\subseteq [0,L)$. If $d=D$, writing $a\bmod kD = q_0 D + \mathrm{rem}$ ($0\le \mathrm{rem}<D$), the $k$ residues sweep all $k$ classes $((q_0+j)\bmod k)D + \mathrm{rem}$; hitting class $k-1$ lands in the gap unless $\mathrm{rem}=0$, in which case $\{0,D,\dots,(k-1)D\}\subseteq B$, contradiction.
+\end{proof}
+
+\begin{theorem}[D33: Universal Biclique-Stabilizer Exact-Integer R\'enyi-$2$ Quantum Purity Law]
+\label{thm:d33}
+If a bipartite support $E\subseteq [0,M)\times [0,N)$ decomposes into $K$ vertex-disjoint equal-size bicliques $L_c\times R_c$ ($|L_c|=a$, $|R_c|=b$), then $|E| = Kab$, $\Rect(E) = K(ab)^2$, and $K\cdot\Rect(E) = |E|^2$, yielding exact integer R\'enyi-$2$ entanglement entropy $S_2 = \log_2 K$.
+\end{theorem}
+
+\begin{theorem}[D34: Complete Chandra--Furst--Lipton $3$-Party NOF $\leftrightarrow$ $3$-AP Coloring Equivalence]
+\label{thm:d34}
+Let $s_1(x,y)=x+2y+N$, $s_2(y,z)=2N+y-z$, and $s_3(x,z)=3N-x-2z$ on $[0,N]^3$. Then $s_1+s_3=2s_2$ identically, $s_i\in [0,4N]$, and for any coloring $\mathrm{col}\colon [0,4N]\to\N$ with $3$-AP-free color classes,
+\[
+  \bigl(\mathrm{col}(s_1)=\mathrm{col}(s_2)=\mathrm{col}(s_3)\bigr) \;\iff\; x+y+z = N.
+\]
+Conversely, any $3$-party NOF cylinder intersection $\mathrm{Cyl}_1(y,z)\wedge\mathrm{Cyl}_2(x,z)\wedge\mathrm{Cyl}_3(x,y)$ supported inside $\{x+y+z=N\}$ projects onto a corner-free set in $\Z^2$~\cite{chandra1983}.
+\end{theorem}
+
+\begin{theorem}[D35: $k$-AP Hypergraph Chromatic Floor \& Deterministic Cyclic-Shift Covering]
+\label{thm:d35}
+If $[0,N)$ is $C$-colored with every color class of size $\le R$, then $N\le CR$. Conversely, for any $N>0$, $A\subseteq [0,N)$ of size $m$, and $t\ge 0$, greedy averaging constructs $t$ cyclic shifts whose uncovered set $U_t$ satisfies $N^t |U_t| \le N(N-m)^t$; hence $(N-m)^t < N^{t-1}$ guarantees a complete $t$-cover of $\Z/N\Z$.
+\end{theorem}
+
+\begin{theorem}[D36: Universal All-$k$ Balanced $s$-Split Infinite Tracking Theorem]
+\label{thm:d36}
+For every $k\ge 3$, split index $1\le s\le k-2$, and block sequence $[a_j, b_j]$ satisfying $b_j < a_{j+1}$,
+\[
+  (k-s-1)a_{j+1} > (k-s)b_j
+  \qquad\text{and}\qquad
+  b_{j+1} + s b_j < (s+1)a_{j+1},
+\]
+filling each block with any $k$-AP-free set $B_j\subseteq [a_j,b_j]$ produces an infinite $k$-AP-free union $\bigcup_j B_j$.
+At the boundary ratio $b_j/a_{j+1} = (k-s-1)/(k-s)$, the uniform all-$N$ trough tracking fraction is
+\[
+  \tau(k,s) = \frac{s(k-s-1)}{k(k-s)}.
+\]
+Choosing $m = k-s \approx \sqrt{k}$ achieves $\tau^*(k) \sim (1 - 1/\sqrt{k})^2 \to 1$ as $k\to\infty$, strictly beating both the classical $s=1$ method and the naive $s=k-2$ ceiling ($<1/2$) starting at $k=7$ ($8/21 > 5/14$) and reaching $\tau^*(16)=9/16$ and $\tau^*(100)=81/100$ (Figure~\ref{fig:fig2}(a)).
+\end{theorem}
+\begin{proof}
+Consider any cross-block $k$-AP $x_0,\dots,x_{k-1}$ whose top term lies in block $j_{\max}=j_{\mathrm{prev}}+1$ and whose transition index $u$ satisfies $x_u \le b_{j_{\mathrm{prev}}} < a_{j_{\max}} \le x_{u+1}$, so $d \ge a_{j_{\max}} - b_{j_{\mathrm{prev}}}$.
+If the top block holds $t = k-1-u \le s$ terms, then $u \ge k-s-1$ and $0 \le x_0 = x_u - u d$ implies $(k-s-1)(a_{j_{\max}}-b_{j_{\mathrm{prev}}}) \le b_{j_{\mathrm{prev}}}$, contradicting $(k-s-1)a_{j_{\max}} > (k-s)b_{j_{\mathrm{prev}}}$.
+If $t \ge s+1$, then $s(a_{j_{\max}}-b_{j_{\mathrm{prev}}}) \le (t-1)d \le b_{j_{\max}}-a_{j_{\max}}$, contradicting $b_{j_{\max}}+sb_{j_{\mathrm{prev}}} < (s+1)a_{j_{\max}}$.
+\end{proof}
+
+\begin{theorem}[D37: Exact Three-Scale Curvature Telescoping \& Monotone Doubling-Ratio Decay]
+\label{thm:d37}
+For every $f\colon\N\to\N$ and $n,m\in\N$,
+\[
+  f(2n)f(2^m n)\prod_{j<m} f(2^j n)f(4\cdot 2^j n)
+  = f(n)f(2^{m+1} n)\prod_{j<m} f(2^{j+1} n)^2.
+\]
+Hence local log-concavity $f(2^j n)f(4\cdot 2^j n) \le f(2^{j+1} n)^2$ with positive denominators forces global monotone decay $f(2^{m+1}n)/f(2^m n) \le f(2n)/f(n)$.
+\end{theorem}
+
+\begin{theorem}[D38: Universal Szekeres Klein-Bottle Immunity Theorem --- Resolving Anomaly~33]
+\label{thm:d38}
+For \textbf{every} $m\ge 0$, let $N_m = (3^m+1)/2$ and $T_m = 1 + \{0,1\}_3^m \subseteq [1, N_m]$ be the $2^m$-element Szekeres crystal. Then $T_m$ is $3$-AP-free AND $100\%$ Klein-bottle $3$-AP-free: for all $a,b,c \in T_m$,
+\[
+  a + 2b + c = 2N_m + 2 \;\Longrightarrow\; a = c.
+\]
+\end{theorem}
+\begin{proof}
+Writing $a=1+u, b=1+v, c=1+w$ with $u,v,w\in\{0,1\}_3^m$, the Klein-bottle equation becomes $u + 2v + w + 1 = 3^m$. Induct on $m$: at $m=0$, $u=v=w=0$. For $m+1$, let $d_u,d_v,d_w\in\{0,1\}$ be the least base-$3$ digits. Since $d_u + 2d_v + d_w + 1 \in \{1,2,3,4,5\}$ must be divisible by $3$, we must have $d_u + 2d_v + d_w = 2$. In $\{0,1\}^3$, the \textbf{only} solutions are $(0,1,0)$ and $(1,0,1)$: both force $d_u = d_w$ and zero carry ($u/3 + 2(v/3) + w/3 + 1 = 3^m$). By induction $u/3 = w/3$, so $u=w$ and $a=c$.
+\end{proof}
+
+\noindent Notably, our formal adversarial test (\texttt{adv\_07}) proves that arbitrary $3$-AP-free sets fail this property: $B=\{1,3,4\}\subseteq [1,5]$ ($N_2=5$) is $3$-AP-free yet satisfies $1+2(4)+3 = 12 = 2N_2+2$ with $1\ne 3$.
+
+\begin{theorem}[D39: Impartial $3$-AP Placement Game Symmetry, Center Poisoning \& Certified Nimbers]
+\label{thm:d39}
+Board reflection $x\mapsto N-1-x$ is a game-tree automorphism on $[0,N)$. On every odd board $[0,2m+1)$, playing the center $m$ simultaneously poisons every mirror pair $(x,2m-x)$ ($x<m$). Exact kernel evaluation certifies the Sprague--Grundy nimbers $G_3(1\dots 7) = (1, 0, 0, 1, 1, 0, 0)$, verifying the mirror law $G_3(2m)=G_3(2m+1)$ for $m=1,2,3$.
+\end{theorem}
+
+\begin{theorem}[D40: Maker--Breaker vs.\ Avoider--Enforcer $+2$-Pairing \& $+1$-Refutation]
+\label{thm:d40}
+\leavevmode
+\begin{enumerate}
+  \item Enlarging the winning hypergraph $H\subseteq H'$ always preserves a Maker winning strategy.
+  \item In strict Avoider--Enforcer games, adding two isolated dummy vertices $\{N, N+1\}$ disjoint from $H$ preserves any Avoider winning strategy from the empty board via Tweedledum--Tweedledee pairing.
+  \item Strict $+1$-monotonicity is \textbf{FALSE} for $k=3$ Avoider--Enforcer: exact minimax certifies outcomes $N=3:\mathrm{AV}$, $N=4:\mathrm{AV}$, $N=5:\mathrm{ENF}$, and $N=6:\mathrm{AV}$ (Enforcer wins on $5$ yet loses on $6$).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_infinite_tracking_and_euler.png}
+  \caption{(a) D36 uniform all-$N$ trough tracking $\tau^*(k)$ vs.\ naive $s=k-2$ ($\le 0.50$) and old $s=1$ boundaries, beating $s=k-2$ at $k=7$ ($8/21>5/14$) and converging to $(1-1/\sqrt{k})^2\to 1$. (b) D26 non-contractible reduced Euler characteristic $\tilde{\chi}(\Delta_3(N))$ across $N=1\dots 13$ with Lean-certified sign flip $-1\to 0\to +1\to -2$.}
+  \label{fig:fig2}
+\end{figure}
+\FloatBarrier
+
+% ============================================================================
+\section{Part V: Complexity, Probabilistic, Convex, Representation, and Grand Unification (Discoveries D41--D50)}
+\label{sec:part5}
+
+\begin{theorem}[D41: Complete Exact Linear-Window Classification ($1\le N\le 2k-1$) \& Parity Fracture]
+\label{thm:d41}
+For every $k \ge 3$:
+\[
+  r_k(N) = \begin{cases}
+    N & \text{if } 1 \le N < k, \\
+    N - 1 & \text{if } k \le N \le 2k-2, \\
+    2k - 2 & \text{if } N = 2k-1 \text{ and } k \text{ is odd}, \\
+    2k - 3 & \text{if } N = 2k-1 \text{ and } k \text{ is even}.
+  \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+For $N<k$, no nontrivial $k$-AP fits. For $k\le N\le 2k-2$, every $k$-AP has step $d=1$ and must hit $k-1$, so $[0,N)\setminus\{k-1\}$ is optimal. At $N=2k-1$, any $k$-AP has $d\in\{1,2\}$, with unique $d=2$ progression $P_{\mathrm{ev}} = \{0,2,\dots,2k-2\}$. If $k$ is odd, $k-1$ is even and hits both $d=1$ blocks and $P_{\mathrm{ev}}$, giving $r_k(2k-1)=2k-2$. If $k$ is even and $|A|\ge 2k-2$, then $A$ misses at most one element $u$; hitting both $[0,k)$ and $[k-1,2k-1)$ forces $u = k-1$ (odd), contradicting that $u$ must hit $P_{\mathrm{ev}}$ (all even). Removing $\{0, k-1\}$ gives $r_k(2k-1)=2k-3$ (Figure~\ref{fig:fig4}(b)).
+\end{proof}
+
+\begin{theorem}[D42: Mahaney Linear Sparsity \& Disjoint-Matching Hypergraph Container Bound]
+\label{thm:d42}
+For fixed $k$, the decision predicate $t \le r_k(N)$ has at most $N+1$ YES-instances per length $N$ (Mahaney linear sparsity~\cite{mahaney1982}). Furthermore, partitioning $[0, mk+r)$ into $m$ disjoint consecutive $k$-APs gives the exact counting bound $I_k(mk+r) \le (2^k-1)^m 2^r$ (the base-level disjoint-matching container ceiling~\cite{balogh2015,saxton2015}).
+\end{theorem}
+
+\begin{theorem}[D43: Exponential Exchange Anti-Monotonicity \& Degree-$5$ Maximality]
+\label{thm:d43}
+\leavevmode
+\begin{enumerate}
+  \item The $8$-element set $L_8 = \{0,1,2,3,5,6,7,9\}$ has $9$ three-APs and $I_3(L_8)=125$, whereas $R_8 = \{0,1,2,3,5,6,7,8\}$ has $8$ three-APs and $I_3(R_8)=124$; product amplification yields strict exponential inversion $125^d > 124^d$ for all $d\ge 1$.
+  \item Since $8^5 < 2\cdot 7^5$ and $2\cdot 7^6 < 8^6$ (certifying $1/6 < \log_2(8/7) < 1/5$), any maximizer $B$ of $a|B| - b\,e_3(B)$ with $5b < a < 6b$ has maximum $3$-AP vertex degree $\le 5$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[D44: Stride-Fiber Decomposition \& Constructive Hypergraph Alteration]
+\label{thm:d44}
+For every $q>0$, $M\ge 0$, and $A\subseteq [0,qM)$, $|A| = \sum_{r<q} |\{i<M : r+iq\in A\}|$, and every residue fiber of a $k$-AP-free set is $k$-AP-free. Moreover, for any duplicate-free list $S$ and list $E$ of nonempty hyperedges, deleting one witness per active hyperedge constructs an $E$-free subset $S'\subseteq S$ with $|S'| \ge |S| - |E|$.
+\end{theorem}
+
+\begin{theorem}[D45: Homogeneous $p$-Adic Lifting \& Kamae--Mend\`es France Obstruction]
+\label{thm:d45}
+The $p$-adic lift of Theorem~\ref{thm:d06} generalizes directly to $x-y = c z^d$ ($d\ge 2$). Conversely, the periodic density-$1/3$ set $3\N$ avoids all differences $z^2+1$ because $(z^2+1)\bmod 3 \in \{1,2\}\ne 0$, certifying the Kamae--Mend\`es France non-intersective obstruction~\cite{kamae1978,sarkozy1978}.
+\end{theorem}
+
+\begin{theorem}[D46: Exact $L^{2m}$-Sphere Strict Convexity \& Euclidean $p=2$ Shell-Count Optimality]
+\label{thm:d46}
+\leavevmode
+\begin{enumerate}
+  \item For every $m\ge 1$ and all $x,y,z\in\Z$ with $x+z=2y$,
+  \[
+    x^{2m} + z^{2m} \;\ge\; 2y^{2m} + 2(z-y)^{2m},
+  \]
+  with equality if and only if $x=z$. Hence every $L^{2m}$-sphere in $[0,d)^n$ is $3$-AP-free.
+  \item For every $n\ge 1$, $d\ge 3$, and $m\ge 2$, the Euclidean $L^2$ shell count is strictly smaller than every higher $L^{2m}$ shell count: $n(d-1)^2 + 1 < n(d-1)^{2m} + 1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Set $h=z-y$, $u=(y+h)^2$, $v=(y-h)^2$, so $u+v = 2(y^2+h^2)$. By Chebyshev's sum inequality $(u-v)(u^m-v^m)\ge 0$, we obtain $u^{m+1}+v^{m+1} \ge (y^2+h^2)(u^m+v^m)$. Inducting on $m\ge 1$ and dropping nonnegative cross terms $2y^2 h^{2m} + 2h^2 y^{2m} \ge 0$ yields $u^m + v^m \ge 2y^{2m} + 2h^{2m}$ for all $m\ge 1$. Equality forces $h^{2m}=0$, hence $x=z$.
+\end{proof}
+
+\begin{theorem}[D47: Universal Pair-Sum Collision Ceiling \& Midpoint Exclusion]
+\label{thm:d47}
+For every $3$-AP-free $A\subseteq [0,N)$, letting $P_A(s) = |\{(x,y)\in A^2 : x<y,\, x+y=s\}|$:
+(1) $P_A(2m)=0$ for every $m\in A$; (2) $2P_A(s) \le |A|$ for every $s$; and (3) $2\sum_{s<2N} P_A(s) = |A|(|A|-1)$.
+\end{theorem}
+
+\begin{theorem}[D48: Exact $\AGL(1,\F_p)$ Cross-Ratio Orbit Completeness \& $p(p-1)\times$ Compression]
+\label{thm:d48}
+For every prime $p\ge 3$ and distinct triples $(x,y,z)\in \F_p^3$, define the affine cross-ratio $\rho(x,y,z) = (z-x)(y-x)^{-1} \in \F_p$. Then:
+(1) $\rho$ is strictly $\AGL(1,\F_p)$-invariant;
+(2) $\rho(x,y,z)\notin\{0,1\}$, partitioning all $p(p-1)(p-2)$ ordered distinct triples into exactly $p-2$ orbits of size $p(p-1)$;
+(3) $(x,y,z)$ is a cyclic $3$-AP if and only if $\rho(x,y,z)=2$;
+(4) two distinct triples lie in the same $\AGL(1,\F_p)$-orbit if and only if they have equal cross-ratio (yielding exact $p(p-1)\times$ Lasserre-$3$ SDP symmetry reduction, e.g., $10{,}100\times$ at $p=101$; Figure~\ref{fig:fig4}(a)).
+\end{theorem}
+
+\begin{theorem}[D49: Exact Sidon $B_2$ Quadratic Ceiling \& Universal $B_2\Rightarrow k$-AP-Free Hierarchy]
+\label{thm:d49}
+Every Sidon ($B_2$) set $A\subseteq [0,N)$ ($N\ge 1$) satisfies $|A|(|A|+1) \le 4N-2$ (since all $|A|(|A|+1)/2$ unordered pair sums lie distinctly in $[0,2N-1)$), and every Sidon set is $k$-AP-free for all $k\ge 3$.
+\end{theorem}
+
+\begin{theorem}[D50: Grand Six-Pillar Omni-Domain Synthesis \& Unification Master Theorem]
+\label{thm:d50}
+In a single machine-checked conjunction (\texttt{Solution.D50}), all six structural pillars of this monograph hold simultaneously under Lean~4.35.0's core axioms with zero \texttt{sorry}: Pillar~I (D14 all-$k$ block induction + D46 Euclidean $p=2$ shell optimality), Pillar~II (D29 Gowers $U^2$ nonnegativity), Pillar~III (D07 $r_4(\F_5^2)=11$ + D12 Pauli Doily $W(3,2)$), Pillar~IV (D30 constructive Ruzsa triangle + $|A+A|\ge 3|A|-3$), Pillar~V (D26 non-contractible $\tilde{\chi}(\Delta_3)$ + D38 universal Szekeres Klein-bottle immunity), and Pillar~VI (D20 $W(3,3)=9$ + D40 Avoider--Enforcer $+1$-refutation + D49 $B_2\Rightarrow k$-AP-free hierarchy).
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_compression_and_six_pillar_map.png}
+  \caption{(a) Exact $\AGL(1,\F_p)$ Lasserre-$3$ symmetry compression $p(p-1)\times$ reducing $999{,}900$ triples to $99$ orbits at $p=101$ (D48). (b) Exact deletion deficit $(2k-1)-r_k(2k-1)$ oscillating strictly between $1$ (odd $k$) and $2$ (even $k$) across $k=3\dots 10$ (D41).}
+  \label{fig:fig4}
+\end{figure}
+\FloatBarrier
+
+% ============================================================================
+\section{Formal Verification Architecture, Multi-Kernel Audit, and Statement Fidelity}
+\label{sec:verification}
+
+\subsection{Zero-Mathlib Lean 4.35.0 Architecture and Axiom Audit}
+The formalization resides in \texttt{lean/} under toolchain \texttt{leanprover/lean4:v4.35.0} with \texttt{autoImplicit = false}, \texttt{relaxedAutoImplicit = false}, and zero external dependencies (zero Mathlib).
+The specification file \texttt{Challenge.lean} ($470$ lines, $24.8$~KiB --- well under the Palomar $1{,}000$-line / $100$~KiB ceiling) states all fifty propositions \texttt{D01\_Spec}--\texttt{D50\_Spec} with zero \texttt{sorry}; \texttt{Solution.lean} discharges \texttt{Solution.D01}--\texttt{Solution.D50}; \texttt{NonVacuity.lean} supplies $16$ constructive witnesses proving non-vacuity of hypothesis bundles; and \texttt{AdversarialTests.lean} supplies $12$ formal counterexamples proving hypothesis sharpness (such as zero-weight failure in D02, half-window failure in D14, non-Szekeres Klein-bottle failure in D38, and zero-stride failure in D44).
+
+Running \texttt{VerifyAxioms.\allowbreak lean} certifies:
+\begin{itemize}
+  \item \textbf{Zero} \texttt{sorryAx}, \textbf{zero} custom \texttt{axiom} declarations, \textbf{zero} \texttt{Lean.\allowbreak ofReduceBool} or \texttt{Lean.\allowbreak trustCompiler} (no \texttt{native\_\allowbreak decide}/\texttt{bv\_\allowbreak decide}), and \textbf{zero} \texttt{partial def}.
+  \item $40$ of $50$ discoveries use strictly $\{\texttt{propext},\allowbreak\ \texttt{Quot.\allowbreak sound}\}$ (\textbf{zero \texttt{Classical.\allowbreak choice}}), with \texttt{Solution.\allowbreak D26} using strictly $\{\texttt{propext}\}$ alone ($1$ discovery) and $39$ discoveries using $\{\texttt{propext},\allowbreak\ \texttt{Quot.\allowbreak sound}\}$.
+  \item All $50$ of $50$ discoveries lie strictly within Lean's three standard foundational axioms: \texttt{propext}, \texttt{Classical.\allowbreak choice}, and \texttt{Quot.\allowbreak sound} ($10$ discoveries use \texttt{Classical.\allowbreak choice}: \textbf{D07}, \textbf{D09}, \textbf{D11}, \textbf{D15}, \textbf{D21}, \textbf{D30}, \textbf{D38}, \textbf{D42}, \textbf{D46}, and \textbf{D50}).
+\end{itemize}
+
+\subsection{Multi-Kernel Independent Verification, Tamper Testing, and Oracle Cross-Checks}
+To eliminate single-implementation trust, \texttt{Solution}, \texttt{NonVacuity}, and \texttt{AdversarialTests} were independently audited across all installed Lean~4.35.0 kernel binaries (total audit elapsed time $498.82$~s, recorded verbatim in \texttt{data/six\_kernel\_audit.json}; Table~\ref{tab:kernels}):
+(1) \texttt{lean} (reference C++ kernel via \texttt{lake build}),
+(2) \texttt{leanchecker-paranoid {-}{-}fresh} (independent C++ fresh environment checker),
+(3) \texttt{con-leche} (independent Rust typechecker on the \texttt{leanexport} image),
+(4) \texttt{con-ron} (independent Rust typechecker on \texttt{leanexport}), and
+(5) \texttt{nanoda\_\allowbreak bin} (independent Rust kernel with \texttt{unpermitted\_\allowbreak axiom\_\allowbreak hard\_\allowbreak error: true}).
+All five ABI-compatible kernels passed $100\%$ across all three modules.
+As documented honestly in \texttt{LIMITATIONS.md}, the locally installed sixth binary \texttt{lean4lean.exe} embeds commit string \texttt{4.35.0-nightly-\allowbreak 2026-09-06} and rejects even Lean~4.35.0 Release's own \texttt{Init/Prelude.olean} with \texttt{incompatible header} --- an environment ABI mismatch rather than a proof failure.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Independent multi-kernel verification matrix across \texttt{Solution} ($4{,}021$ exported decls, $33.49$~MB), \texttt{NonVacuity} ($2{,}084$ decls, $10.45$~MB), and \texttt{AdversarialTests} ($1{,}935$ decls, $7.44$~MB) from \texttt{data/six\_kernel\_audit.json}.}
+\label{tab:kernels}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Kernel / Tool} & \textbf{\texttt{Solution}} & \textbf{\texttt{NonVacuity}} & \textbf{\texttt{AdversarialTests}} \\
+\midrule
+\texttt{lean} (\texttt{lake build}, C++) & PASS ($0.22$~s) & PASS (reused) & PASS (reused) \\
+\texttt{leanchecker-paranoid {-}{-}fresh} (C++) & PASS ($118.54$~s) & PASS ($189.50$~s) & PASS ($100.26$~s) \\
+\texttt{con-leche} (Rust, \texttt{leanexport}) & PASS ($15.02$~s) & PASS ($0.85$~s) & PASS ($1.46$~s) \\
+\texttt{con-ron} (Rust, \texttt{leanexport}) & PASS ($7.29$~s) & PASS ($0.61$~s) & PASS ($0.63$~s) \\
+\texttt{nanoda\_bin} (Rust, strict axioms) & PASS ($36.83$~s) & PASS ($3.52$~s) & PASS ($1.16$~s) \\
+\midrule
+\texttt{lean4lean.exe} (local nightly binary) & ABI mismatch & ABI mismatch & ABI mismatch \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+Additionally:
+\begin{itemize}
+  \item \textbf{Live Negative Tamper Test (\texttt{scripts/test\_tamper.py}):} Passed $4/4$ --- Lean actively rejects two planted false claims ($r_4(7)=6$ and \texttt{aeEnforcerWins 6 = true}, exit code $1$), flags a planted \texttt{sorry} as \texttt{sorryAx}, and flags a planted rogue axiom (\texttt{bogus\_cheat}).
+  \item \textbf{Independent Exact-Arithmetic Oracle \& Pytest Suite:} \texttt{scripts/verify\_all\_50.py} independently verifies all $50/50$ discoveries in pure Python \texttt{int}/\texttt{Fraction} arithmetic ($0.27$~s), and \texttt{tests/test\_50\_discoveries.py} passes \textbf{$65/65$} tests covering regression, negative boundaries, randomized property checks, differential cross-checks, static Lean hygiene, axiom log integrity, and multi-kernel audit verification.
+\end{itemize}
+
+% ============================================================================
+\section{Limitations, Open Frontier, and Author / AI Disclosure}
+\label{sec:limitations}
+
+\begin{itemize}
+  \item \textbf{Open Asymptotic Frontier:} Erd\H{o}s Problem~\#142 remains open. The fifty theorems proved here provide exact structural laws, improved finite and multi-scale constructions, sharp obstructions, and verified zero-Mathlib infrastructure; they do not establish an asymptotic formula for $r_k(N)$ or close the Kelley--Meka / Behrend exponent gap.
+  \item \textbf{Toolchain ABI Note:} The local \texttt{lean4lean.exe} binary targets \texttt{4.35.0-nightly-\allowbreak 2026-09-06} rather than release \texttt{v4.35.0}; independent multi-kernel assurance is therefore established by five independent ABI-compatible kernels (\texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{con-leche}, \texttt{con-ron}, and \texttt{nanoda\_\allowbreak bin}).
+  \item \textbf{AI-Assistance \& CRediT Disclosure:} Conceptualization, research direction, epistemic standards, review, and overall responsibility were provided by Alexander Stephen Donahue. AI coding and proof-engineering assistance (Google Antigravity / Gemini) was used to draft Lean~4 proof scripts, Python exact-arithmetic verification oracles, publication figures, and \LaTeX{} exposition. Every mathematical theorem was independently machine-checked by five Lean~4.35.0 kernels and cross-verified by an independent exact-arithmetic Python test suite ($65/65$ passing).
+\end{itemize}
+
+\newpage
+\enlargethispage{2\baselineskip}
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

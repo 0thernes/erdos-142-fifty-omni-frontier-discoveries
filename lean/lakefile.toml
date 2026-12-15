@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+name = "Omni50"
+version = "1.0.0"
+defaultTargets = ["Omni50", "Solution", "NonVacuity", "AdversarialTests", "VerifyAxioms"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Omni50"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "NonVacuity"
+
+[[lean_lib]]
+name = "AdversarialTests"
+
+[[lean_lib]]
+name = "VerifyAxioms"

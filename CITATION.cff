@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this formalization, oracle suite, or monograph, please cite it using the metadata below."
+title: "Fifty Machine-Checked Omni-Domain Discoveries for Erdős Problem #142: Zero-Mathlib Lean 4.35.0 Formalizations Across Six Structural Pillars"
+abstract: "Fifty distinct, self-contained mathematical discoveries (D01–D50) for Erdős Problem #142 formalized in zero-Mathlib Lean 4.35.0, independently checked across five ABI-compatible Lean kernels, paired with an exact-arithmetic Python verification oracle, 65-test pytest suite, 4/4 live tamper verification, and an AMS-LaTeX monograph. Preprint — not peer reviewed; Erdős Problem #142 remains OPEN."
+type: software
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+version: "1.0.0"
+date-released: "2026-12-14"
+license: "Apache-2.0"
+repository-code: "https://github.com/0thernes/erdos-142-fifty-omni-frontier-discoveries"
+url: "https://0thernes.art"
+keywords:
+  - "Erdos Problem 142"
+  - "Szemeredi theorem"
+  - "progression-free sets"
+  - "Lean 4"
+  - "formal verification"
+  - "additive combinatorics"
+  - "Behrend construction"
+  - "Gowers uniformity"
+  - "Ruzsa triangle inequality"
+  - "symplectic polar spaces"

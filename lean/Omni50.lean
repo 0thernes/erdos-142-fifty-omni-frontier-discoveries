@@ -1,0 +1,8 @@
+module
+
+public import Omni50.Core
+public import Omni50.Part1_ResearchAvenues
+public import Omni50.Part2_CrossDomainFrameworks
+public import Omni50.Part3_AlgebraicGeometricSpectral
+public import Omni50.Part4_InformationDynamicsGames
+public import Omni50.Part5_ComplexityProbabilisticNewFrontiers

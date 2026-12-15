@@ -1,0 +1,27 @@
+{
+  "all_tamper_tests_passed": true,
+  "probes_passed": 4,
+  "probes_total": 4,
+  "tests": {
+    "tamper_1_false_d41_r4_7_eq_6": {
+      "rejected_as_expected": true,
+      "rc": 1,
+      "diagnostic_excerpt": "E:\\Temp\\tmpg56msovg\\TamperProbe.lean:4:2: error: failed to synthesize\n  Decidable (\u2203 A, (Omni50.IsKAPFree 4 fun x => x < 7 \u2227 A x = true) \u2227 Omni50.cardOn 7 A = 6)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+    },
+    "tamper_2_false_d40_ae_wins_6": {
+      "rejected_as_expected": true,
+      "rc": 1,
+      "diagnostic_excerpt": "E:\\Temp\\tmpzmovpvji\\TamperProbe.lean:2:71: error: Tactic `decide` proved that the proposition\n  Omni50.Part4.aeEnforcerWins 6 = true\nis false"
+    },
+    "tamper_3_planted_sorry_detected": {
+      "detected_sorryAx": true,
+      "rc": 0,
+      "diagnostic_excerpt": "E:\\Temp\\tmp8b2q3ggj\\TamperProbe.lean:1:8: warning: declaration uses `sorry`\n'planted_sorry' depends on axioms: [sorryAx]"
+    },
+    "tamper_4_rogue_axiom_detected": {
+      "detected_rogue_axiom": true,
+      "rc": 0,
+      "diagnostic_excerpt": "'planted_cheat' depends on axioms: [bogus_cheat]"
+    }
+  }
+}

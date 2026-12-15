@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorems": [
+    "Solution.D01", "Solution.D02", "Solution.D03", "Solution.D04", "Solution.D05",
+    "Solution.D06", "Solution.D07", "Solution.D08", "Solution.D09", "Solution.D10",
+    "Solution.D11", "Solution.D12", "Solution.D13", "Solution.D14", "Solution.D15",
+    "Solution.D16", "Solution.D17", "Solution.D18", "Solution.D19", "Solution.D20",
+    "Solution.D21", "Solution.D22", "Solution.D23", "Solution.D24", "Solution.D25",
+    "Solution.D26", "Solution.D27", "Solution.D28", "Solution.D29", "Solution.D30",
+    "Solution.D31", "Solution.D32", "Solution.D33", "Solution.D34", "Solution.D35",
+    "Solution.D36", "Solution.D37", "Solution.D38", "Solution.D39", "Solution.D40",
+    "Solution.D41", "Solution.D42", "Solution.D43", "Solution.D44", "Solution.D45",
+    "Solution.D46", "Solution.D47", "Solution.D48", "Solution.D49", "Solution.D50"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "enable_nanoda": true
+}

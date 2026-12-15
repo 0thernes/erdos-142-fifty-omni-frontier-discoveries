@@ -1,0 +1,1403 @@
+{
+  "D01": {
+    "title": "Universal k-Uniform Hypergraph LP-Dual & Modular Subadditivity Coupling",
+    "verified": true,
+    "exact_dual_N5": 4,
+    "subadditive_ceilings_from_r3_41": {
+      "188": 74,
+      "212": 84,
+      "250": 99,
+      "365": 142,
+      "500": 196
+    },
+    "note": "Exact integer dual certifies r_3(5)<=4 sharply; subadditive coupling from r_3(41)=16 yields certified ceilings for all N>=1 (e.g. r_3(500)<=196)."
+  },
+  "D02": {
+    "title": "Anisotropic Strictly-Convex Mixed-Radix Ellipsoid Level-Set Theorem",
+    "verified": true,
+    "brute_force_verified_shells": 41,
+    "matched_N_beats": [
+      {
+        "N_budget": 2000,
+        "best_isotropic_dims": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "iso_N": 729,
+        "iso_size": 20,
+        "mixed_radix_dims": [
+          3,
+          3,
+          3,
+          3,
+          2
+        ],
+        "mixed_N": 1875,
+        "mixed_size": 24,
+        "gain_ratio": 1.2
+      },
+      {
+        "N_budget": 10000,
+        "best_isotropic_dims": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "iso_N": 2187,
+        "iso_size": 35,
+        "mixed_radix_dims": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ],
+        "mixed_N": 9375,
+        "mixed_size": 60,
+        "gain_ratio": 1.7143
+      },
+      {
+        "N_budget": 50000,
+        "best_isotropic_dims": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "iso_N": 15625,
+        "iso_size": 90,
+        "mixed_radix_dims": [
+          4,
+          4,
+          4,
+          3,
+          3,
+          3
+        ],
+        "mixed_N": 42875,
+        "mixed_size": 123,
+        "gain_ratio": 1.3667
+      }
+    ],
+    "max_matched_N_gain": 1.7143
+  },
+  "D03": {
+    "title": "Controlled-Carry Cyclic-Residue Tensor Product Theorem (Beating Carry-Free A3/C4)",
+    "verified": true,
+    "comparisons": [
+      {
+        "k": 3,
+        "M": 9,
+        "gcd_coprime": true,
+        "old_C4_factor": 4,
+        "D14_all_k_factor": 4,
+        "D03_cyclic_factor": 4,
+        "D14_vs_C4_ratio": 1.0,
+        "D03_vs_C4_ratio": 1.0
+      },
+      {
+        "k": 3,
+        "M": 11,
+        "gcd_coprime": true,
+        "old_C4_factor": 4,
+        "D14_all_k_factor": 4,
+        "D03_cyclic_factor": 4,
+        "D14_vs_C4_ratio": 1.0,
+        "D03_vs_C4_ratio": 1.0
+      },
+      {
+        "k": 3,
+        "M": 13,
+        "gcd_coprime": true,
+        "old_C4_factor": 4,
+        "D14_all_k_factor": 4,
+        "D03_cyclic_factor": 4,
+        "D14_vs_C4_ratio": 1.0,
+        "D03_vs_C4_ratio": 1.0
+      },
+      {
+        "k": 3,
+        "M": 15,
+        "gcd_coprime": true,
+        "old_C4_factor": 4,
+        "D14_all_k_factor": 4,
+        "D03_cyclic_factor": 4,
+        "D14_vs_C4_ratio": 1.0,
+        "D03_vs_C4_ratio": 1.0
+      },
+      {
+        "k": 4,
+        "M": 7,
+        "gcd_coprime": true,
+        "old_C4_factor": 3,
+        "D14_all_k_factor": 3,
+        "D03_cyclic_factor": 4,
+        "D14_vs_C4_ratio": 1.0,
+        "D03_vs_C4_ratio": 1.3333
+      },
+      {
+        "k": 4,
+        "M": 11,
+        "gcd_coprime": true,
+        "old_C4_factor": 3,
+        "D14_all_k_factor": 5,
+        "D03_cyclic_factor": 6,
+        "D14_vs_C4_ratio": 1.6667,
+        "D03_vs_C4_ratio": 2.0
+      },
+      {
+        "k": 4,
+        "M": 13,
+        "gcd_coprime": true,
+        "old_C4_factor": 4,
+        "D14_all_k_factor": 5,
+        "D03_cyclic_factor": 6,
+        "D14_vs_C4_ratio": 1.25,
+        "D03_vs_C4_ratio": 1.5
+      },
+      {
+        "k": 5,
+        "M": 7,
+        "gcd_coprime": true,
+        "old_C4_factor": 2,
+        "D14_all_k_factor": 4,
+        "D03_cyclic_factor": 4,
+        "D14_vs_C4_ratio": 2.0,
+        "D03_vs_C4_ratio": 2.0
+      },
+      {
+        "k": 5,
+        "M": 11,
+        "gcd_coprime": true,
+        "old_C4_factor": 3,
+        "D14_all_k_factor": 5,
+        "D03_cyclic_factor": 6,
+        "D14_vs_C4_ratio": 1.6667,
+        "D03_vs_C4_ratio": 2.0
+      },
+      {
+        "k": 5,
+        "M": 13,
+        "gcd_coprime": true,
+        "old_C4_factor": 4,
+        "D14_all_k_factor": 6,
+        "D03_cyclic_factor": 7,
+        "D14_vs_C4_ratio": 1.5,
+        "D03_vs_C4_ratio": 1.75
+      }
+    ],
+    "max_D03_vs_C4_gain": 2.0
+  },
+  "D04": {
+    "title": "Zero-Mathlib Exact Multiplicative Shannon Submodularity & Entropic Ruzsa Triangle Inequality",
+    "verified": true,
+    "exact_gibbs_product": "314928/823543",
+    "d_ent_XZ": 0.693959,
+    "d_ent_XY_plus_YZ": 1.342636,
+    "triangle_slack": 0.648676
+  },
+  "D05": {
+    "title": "Exact Rational-Gram Hoffman Ratio Bound & Roth Spectral-Bias Floor over Z/pZ",
+    "verified": true,
+    "prime_spectral_table": [
+      {
+        "p": 5,
+        "C3_p": 2,
+        "roth_bias_floor": -0.333333,
+        "actual_max_nonDC_DFT": 1.618034,
+        "hoffman_paley_ceiling": 2.2361
+      },
+      {
+        "p": 7,
+        "C3_p": 3,
+        "roth_bias_floor": 0.5,
+        "actual_max_nonDC_DFT": 1.414214,
+        "hoffman_paley_ceiling": null
+      },
+      {
+        "p": 11,
+        "C3_p": 4,
+        "roth_bias_floor": 0.714286,
+        "actual_max_nonDC_DFT": 2.513337,
+        "hoffman_paley_ceiling": null
+      },
+      {
+        "p": 13,
+        "C3_p": 4,
+        "roth_bias_floor": 0.333333,
+        "actual_max_nonDC_DFT": 2.907042,
+        "hoffman_paley_ceiling": 3.6056
+      },
+      {
+        "p": 17,
+        "C3_p": 5,
+        "roth_bias_floor": 0.666667,
+        "actual_max_nonDC_DFT": 2.523786,
+        "hoffman_paley_ceiling": 4.1231
+      },
+      {
+        "p": 19,
+        "C3_p": 6,
+        "roth_bias_floor": 1.307692,
+        "actual_max_nonDC_DFT": 2.507019,
+        "hoffman_paley_ceiling": null
+      }
+    ]
+  },
+  "D06": {
+    "title": "Universal p-Adic Polynomial-Power Lifting & Exact Sarkozy Thresholds",
+    "verified": true,
+    "exact_r_sq_N": {
+      "1": 1,
+      "5": 2,
+      "10": 4,
+      "15": 6,
+      "20": 8,
+      "25": 10,
+      "30": 10,
+      "35": 11,
+      "40": 12
+    },
+    "p5_lift_size_in_250": 8,
+    "p5_lift_verified_sq_free": true
+  },
+  "D07": {
+    "title": "Exact k-AP Slice-Rank Median-Degree Involution Barrier & Exact r_4(F_5^2) = 11",
+    "verified": true,
+    "median_involution_table": [
+      {
+        "p": 3,
+        "n": 4,
+        "p_pow_n": 81,
+        "k3_deg_cap": 2,
+        "k3_slice_bound_3x": 45,
+        "k4_deg_cap": 4,
+        "k4_monomial_count": 50,
+        "k4_ratio_to_pn": 0.617284
+      },
+      {
+        "p": 3,
+        "n": 6,
+        "p_pow_n": 729,
+        "k3_deg_cap": 4,
+        "k3_slice_bound_3x": 504,
+        "k4_deg_cap": 6,
+        "k4_monomial_count": 435,
+        "k4_ratio_to_pn": 0.596708
+      },
+      {
+        "p": 5,
+        "n": 2,
+        "p_pow_n": 25,
+        "k3_deg_cap": 2,
+        "k3_slice_bound_3x": 18,
+        "k4_deg_cap": 4,
+        "k4_monomial_count": 15,
+        "k4_ratio_to_pn": 0.6
+      },
+      {
+        "p": 5,
+        "n": 3,
+        "p_pow_n": 125,
+        "k3_deg_cap": 4,
+        "k3_slice_bound_3x": 105,
+        "k4_deg_cap": 6,
+        "k4_monomial_count": 72,
+        "k4_ratio_to_pn": 0.576
+      },
+      {
+        "p": 5,
+        "n": 4,
+        "p_pow_n": 625,
+        "k3_deg_cap": 5,
+        "k3_slice_bound_3x": 366,
+        "k4_deg_cap": 8,
+        "k4_monomial_count": 355,
+        "k4_ratio_to_pn": 0.568
+      }
+    ],
+    "exact_r4_F5_2": 11,
+    "witness_r4_F5_2": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  "D08": {
+    "title": "Physical-Space Convolution Identity, Discrete L^p Sifting & Exact theta = 1/(q+1) Budget Law",
+    "verified": true,
+    "exponent_ladder": [
+      {
+        "milestone": "Kelley-Meka (2023)",
+        "q": "11",
+        "theta": "1/12",
+        "decimal": 0.083333
+      },
+      {
+        "milestone": "Bloom-Sisask (2023)",
+        "q": "8",
+        "theta": "1/9",
+        "decimal": 0.111111
+      },
+      {
+        "milestone": "Raghavan (2026)",
+        "q": "5",
+        "theta": "1/6",
+        "decimal": 0.166667
+      },
+      {
+        "milestone": "Expansion.tex (Dec 2026)",
+        "q": "14/3",
+        "theta": "3/17",
+        "decimal": 0.176471
+      },
+      {
+        "milestone": "555tery PR #1 (Dec 2026)",
+        "q": "9/2",
+        "theta": "2/11",
+        "decimal": 0.181818
+      },
+      {
+        "milestone": "c0ldzy17 (Nov 2026)",
+        "q": "3+",
+        "theta": "< 1/4",
+        "decimal": 0.25
+      },
+      {
+        "milestone": "Post-1/4 Target",
+        "q": "2",
+        "theta": "1/3",
+        "decimal": 0.333333
+      },
+      {
+        "milestone": "Behrend Barrier",
+        "q": "1",
+        "theta": "1/2",
+        "decimal": 0.5
+      }
+    ],
+    "exact_convolution_T3_Z13": 9
+  },
+  "D09": {
+    "title": "Exact Odlyzko-Stanley Base-3 Characterization & Type-1/Type-2 Irregularity Classification",
+    "verified": true,
+    "S01_first_16": [
+      0,
+      1,
+      3,
+      4,
+      9,
+      10,
+      12,
+      13,
+      27,
+      28,
+      30,
+      31,
+      36,
+      37,
+      39,
+      40
+    ],
+    "S03_first_16": [
+      0,
+      3,
+      4,
+      7,
+      9,
+      12,
+      13,
+      16,
+      27,
+      30,
+      31,
+      34,
+      36,
+      39,
+      40,
+      43
+    ],
+    "S04_first_16": [
+      0,
+      4,
+      5,
+      7,
+      11,
+      12,
+      16,
+      23,
+      26,
+      31,
+      33,
+      37,
+      38,
+      44,
+      49,
+      56
+    ],
+    "S04_breaks_doubling_at_8_and_16": true
+  },
+  "D10": {
+    "title": "Full Aff(Z/NZ) Invariance & Prime 2-Point Pinning SAT Symmetry Reduction",
+    "verified": true,
+    "Z7_size3_total_solutions": 14,
+    "Z7_size3_pinned_01_solutions": 2,
+    "compression_ratio_Z7": 7.0,
+    "prime_speedups": [
+      {
+        "p": 5,
+        "Aff_group_order": 20,
+        "search_speedup": "20x"
+      },
+      {
+        "p": 7,
+        "Aff_group_order": 42,
+        "search_speedup": "42x"
+      },
+      {
+        "p": 11,
+        "Aff_group_order": 110,
+        "search_speedup": "110x"
+      },
+      {
+        "p": 13,
+        "Aff_group_order": 156,
+        "search_speedup": "156x"
+      },
+      {
+        "p": 17,
+        "Aff_group_order": 272,
+        "search_speedup": "272x"
+      },
+      {
+        "p": 101,
+        "Aff_group_order": 10100,
+        "search_speedup": "10100x"
+      }
+    ]
+  },
+  "D11": {
+    "title": "Bruhat-Tits p-Adic Tree Ultrametric Valuation-Locking & Balanced-Branching Pruning",
+    "verified": true,
+    "exhaustive_Z27_triples_checked": 702,
+    "tree_automaton_lower_Z3n": "2^n (exact Salem-Spencer leaf bound)"
+  },
+  "D12": {
+    "title": "Symplectic Polar Space W(3,q) Ovoid Ceiling & Pauli Doily W(3,2) Exact Realization",
+    "verified": true,
+    "W3_2_points_lines": [
+      15,
+      15
+    ],
+    "W3_2_exact_max_ovoid": 5,
+    "W3_2_exact_max_line_free": 10,
+    "W3_2_ovoid_witness": [
+      4,
+      5,
+      6,
+      7,
+      11
+    ],
+    "W3_3_points_lines": [
+      40,
+      40
+    ]
+  },
+  "D13": {
+    "title": "Catalytic Reversible Register-Program Evaluation & Bilinear-Gate Rank Bound for k-AP Tensors",
+    "verified": true,
+    "exhaustive_Fp_checks": 706
+  },
+  "D14": {
+    "title": "Universal All-k (Prime & Composite) Second-Difference No-Carry Block-Induction Theorem",
+    "verified": true,
+    "block_window_gains_at_M1001": [
+      {
+        "k": 3,
+        "M": 1001,
+        "old_C4_L": 501,
+        "D14_L": 501,
+        "block_gain": 1.0
+      },
+      {
+        "k": 4,
+        "M": 1001,
+        "old_C4_L": 334,
+        "D14_L": 501,
+        "block_gain": 1.5
+      },
+      {
+        "k": 5,
+        "M": 1001,
+        "old_C4_L": 251,
+        "D14_L": 501,
+        "block_gain": 1.996
+      },
+      {
+        "k": 6,
+        "M": 1001,
+        "old_C4_L": 201,
+        "D14_L": 501,
+        "block_gain": 2.493
+      },
+      {
+        "k": 7,
+        "M": 1001,
+        "old_C4_L": 167,
+        "D14_L": 501,
+        "block_gain": 3.0
+      },
+      {
+        "k": 8,
+        "M": 1001,
+        "old_C4_L": 143,
+        "D14_L": 501,
+        "block_gain": 3.503
+      },
+      {
+        "k": 10,
+        "M": 1001,
+        "old_C4_L": 112,
+        "D14_L": 501,
+        "block_gain": 4.473
+      },
+      {
+        "k": 20,
+        "M": 1001,
+        "old_C4_L": 53,
+        "D14_L": 501,
+        "block_gain": 9.453
+      },
+      {
+        "k": 101,
+        "M": 1001,
+        "old_C4_L": 11,
+        "D14_L": 501,
+        "block_gain": 45.545
+      }
+    ]
+  },
+  "D15": {
+    "title": "Exact Positive-Definite Delsarte & SoS Dual-Cone Certificate Engine for Modular r_k(Z/NZ)",
+    "verified": true,
+    "exact_C3_5_7_9_11": [
+      2,
+      3,
+      4,
+      4
+    ]
+  },
+  "D16": {
+    "title": "Ultrametric p-Adic Cylinder Fibring & Exact Density-Increment Concentration Theorem",
+    "verified": true,
+    "Z27_density": "8/27",
+    "max_mod3_fiber_density": "4/9",
+    "exact_jump_factor": "3/2"
+  },
+  "D17": {
+    "title": "Bivariate Truncated Theta-Series Conservation & Weighted Cauchy-Schwarz Shell Tightening",
+    "verified": true,
+    "box_5_4_hyperplane_max_slice": 24,
+    "box_5_4_hyperplane_shells": 63,
+    "box_5_4_unconstrained_max_slice": 30
+  },
+  "D18": {
+    "title": "Cyclotomic Phi_p Kernel Characterization, Trace Identity & Modular Sidon Ceiling",
+    "verified": true,
+    "verified_primes": [
+      5,
+      7,
+      11,
+      13
+    ]
+  },
+  "D19": {
+    "title": "General Finite Group-Action Canonical-Leader & Burnside Orbit-Compression Theorem",
+    "verified": true,
+    "dihedral_interval_speedup": "2x",
+    "affine_composite_N15_group_order": 120
+  },
+  "D20": {
+    "title": "Asymmetric Multi-Color Van der Waerden Master Coupling & Exact W(3,3) = 9",
+    "verified": true,
+    "W33_exact": 9,
+    "W33_8_coloring_witness": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    "asymmetric_rule": "sum_{i=1}^r r_{k_i}(N) < N => W(k_1,...,k_r) <= N"
+  },
+  "D21": {
+    "title": "Tropical Semiring Piecewise-Linear Face-Separation Theorem for 3-AP-Free Polytope Shells",
+    "verified": true,
+    "legendre_fenchel_exact_match": "max_k (2kx - k^2) = x^2 on [-5..5]"
+  },
+  "D22": {
+    "title": "Matroid General-Position & Exact No-Three-In-Line Embedding Transfer",
+    "verified": true,
+    "M4_no3inline_size": 8,
+    "embedded_3ap_free_in_28": [
+      1,
+      2,
+      7,
+      10,
+      14,
+      17,
+      22,
+      23
+    ]
+  },
+  "D23": {
+    "title": "Exact Sidon-to-3-AP-Free Dichotomy, Energy-Sumset Law & Sharp Separation at |A|=4",
+    "verified": true,
+    "witness": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "energy": 36,
+    "sidon_floor": 28,
+    "sumset_size": 9
+  },
+  "D24": {
+    "title": "Exact AM-GM Orthogonality & Multiplicative-Additive Pure-Power Hybrid 3-AP-Free Construction",
+    "verified": true,
+    "hybrid_q11_size": 12,
+    "hybrid_q11_max": 605
+  },
+  "D25": {
+    "title": "Harmonic-Arithmetic Inversion Bijection & Dyadic Abel-Summation Erdos #142 -> #3 Bridge",
+    "verified": true,
+    "exact_S01_recip_sum_63": 2.198489,
+    "dyadic_r3_upper_63": 4.15625
+  },
+  "D26": {
+    "title": "Simplicial Independence Complex Delta_k(N), Link-Deletion Recurrence & Non-Contractibility",
+    "verified": true,
+    "euler_table_N1_to_13": [
+      {
+        "N": 1,
+        "dim": 0,
+        "total_faces": 2,
+        "reduced_euler": 0.0,
+        "f_vec": [
+          1,
+          1
+        ]
+      },
+      {
+        "N": 2,
+        "dim": 1,
+        "total_faces": 4,
+        "reduced_euler": 0.0,
+        "f_vec": [
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "N": 3,
+        "dim": 1,
+        "total_faces": 7,
+        "reduced_euler": -1.0,
+        "f_vec": [
+          1,
+          3,
+          3
+        ]
+      },
+      {
+        "N": 4,
+        "dim": 2,
+        "total_faces": 13,
+        "reduced_euler": -1.0,
+        "f_vec": [
+          1,
+          4,
+          6,
+          2
+        ]
+      },
+      {
+        "N": 5,
+        "dim": 3,
+        "total_faces": 23,
+        "reduced_euler": -1.0,
+        "f_vec": [
+          1,
+          5,
+          10,
+          6,
+          1
+        ]
+      },
+      {
+        "N": 6,
+        "dim": 3,
+        "total_faces": 40,
+        "reduced_euler": 0.0,
+        "f_vec": [
+          1,
+          6,
+          15,
+          14,
+          4
+        ]
+      },
+      {
+        "N": 7,
+        "dim": 3,
+        "total_faces": 65,
+        "reduced_euler": 1.0,
+        "f_vec": [
+          1,
+          7,
+          21,
+          26,
+          10
+        ]
+      },
+      {
+        "N": 8,
+        "dim": 3,
+        "total_faces": 106,
+        "reduced_euler": -2.0,
+        "f_vec": [
+          1,
+          8,
+          28,
+          44,
+          25
+        ]
+      },
+      {
+        "N": 9,
+        "dim": 4,
+        "total_faces": 169,
+        "reduced_euler": -7.0,
+        "f_vec": [
+          1,
+          9,
+          36,
+          68,
+          51,
+          4
+        ]
+      },
+      {
+        "N": 10,
+        "dim": 4,
+        "total_faces": 278,
+        "reduced_euler": -10.0,
+        "f_vec": [
+          1,
+          10,
+          45,
+          100,
+          98,
+          24
+        ]
+      },
+      {
+        "N": 11,
+        "dim": 5,
+        "total_faces": 443,
+        "reduced_euler": -13.0,
+        "f_vec": [
+          1,
+          11,
+          55,
+          140,
+          165,
+          64,
+          7
+        ]
+      },
+      {
+        "N": 12,
+        "dim": 5,
+        "total_faces": 705,
+        "reduced_euler": -13.0,
+        "f_vec": [
+          1,
+          12,
+          66,
+          190,
+          267,
+          144,
+          25
+        ]
+      },
+      {
+        "N": 13,
+        "dim": 6,
+        "total_faces": 1117,
+        "reduced_euler": -11.0,
+        "f_vec": [
+          1,
+          13,
+          78,
+          250,
+          407,
+          284,
+          78,
+          6
+        ]
+      }
+    ]
+  },
+  "D27": {
+    "title": "Exact Ajtai-Szemeredi Corners Transfer & Ruzsa-Szemeredi (6,3) Zero-Spurious-Triangle Construction",
+    "verified": true,
+    "corners_lift_size_N10": 50,
+    "RS_Z7_planted_equals_total_triangles": 21
+  },
+  "D28": {
+    "title": "Exact Algebraic Parseval, Fourth-Moment Additive-Energy & Roth 3-AP Identity over Primitive-Root Rings",
+    "verified": true,
+    "field_F11_N5_omega4_check": true
+  },
+  "D29": {
+    "title": "Exact Constant-1 Gowers U^2 Norm, Cauchy-Schwarz & Generalized von Neumann 3-AP Theorem",
+    "verified": true,
+    "Z9_S_vn": -28,
+    "Z9_U2_int_f0": 49572,
+    "Z9_LHS_S4": 614656,
+    "Z9_RHS_N5_U2": 2927177028
+  },
+  "D30": {
+    "title": "Exact Constructive Ruzsa Triangle Inequality & Sharp 3-AP-Free Sumset Floor |A+A| >= 3|A|-3",
+    "verified": true,
+    "exhaustive_3ap_free_sets_checked_N12": 692,
+    "sharp_equality_witnesses": 333
+  },
+  "D31": {
+    "title": "Finite Furstenberg Multiple-Recurrence & Exact All-k Quantitative Varnavides Theorem",
+    "verified": true,
+    "p13_M9_B5_nontriv_3aps": 44
+  },
+  "D32": {
+    "title": "SFT De Bruijn Potential-Telescoping Ceiling & Exact All-k D-Flow <-> N-Flow Sandwich",
+    "verified": true,
+    "k3_sandwich_D1_to_5": [
+      {
+        "D": 1,
+        "lower": "2/3",
+        "beta_3_D": "2/3",
+        "upper": "2/3"
+      },
+      {
+        "D": 2,
+        "lower": "2/3",
+        "beta_3_D": "2/3",
+        "upper": "4/5"
+      },
+      {
+        "D": 3,
+        "lower": "4/9",
+        "beta_3_D": "1/2",
+        "upper": "4/7"
+      },
+      {
+        "D": 4,
+        "lower": "5/12",
+        "beta_3_D": "4/9",
+        "upper": "5/9"
+      },
+      {
+        "D": 5,
+        "lower": "2/5",
+        "beta_3_D": "4/9",
+        "upper": "6/11"
+      }
+    ]
+  },
+  "D33": {
+    "title": "Universal Biclique-Stabilizer Exact-Integer Renyi-2 Quantum Entanglement Theorem",
+    "verified": true,
+    "K4_biclique_edges": 24,
+    "rect_count": 144,
+    "exact_S2_bits": 2
+  },
+  "D34": {
+    "title": "Complete Chandra-Furst-Lipton 3-Party NOF Exactly-N <-> 3-AP Coloring Equivalence",
+    "verified": true,
+    "exhaustive_N4_triples_verified": 125,
+    "colors_used_on_4N": 3
+  },
+  "D35": {
+    "title": "k-AP Hypergraph Chromatic Number & Deterministic Cyclic-Shift Greedy Covering Theorem",
+    "verified": true,
+    "Z13_greedy_cover_shifts": 4,
+    "deterministic_bound_t": 8
+  },
+  "D36": {
+    "title": "Universal All-k Balanced s-Split Infinite Tracking Theorem (tau*(k) ~ (1 - 1/sqrt(k))^2 -> 1!)",
+    "verified": true,
+    "tau_star_table": [
+      {
+        "k": 3,
+        "optimal_s": 1,
+        "tau_star": "1/6",
+        "decimal": 0.166667,
+        "peak_fraction": "1/3",
+        "s1_boundary_tau": "1/6",
+        "s_k_minus_2_tau": "1/6"
+      },
+      {
+        "k": 4,
+        "optimal_s": 2,
+        "tau_star": "1/4",
+        "decimal": 0.25,
+        "peak_fraction": "1/2",
+        "s1_boundary_tau": "1/6",
+        "s_k_minus_2_tau": "1/4"
+      },
+      {
+        "k": 5,
+        "optimal_s": 3,
+        "tau_star": "3/10",
+        "decimal": 0.3,
+        "peak_fraction": "3/5",
+        "s1_boundary_tau": "3/20",
+        "s_k_minus_2_tau": "3/10"
+      },
+      {
+        "k": 6,
+        "optimal_s": 3,
+        "tau_star": "1/3",
+        "decimal": 0.333333,
+        "peak_fraction": "1/2",
+        "s1_boundary_tau": "2/15",
+        "s_k_minus_2_tau": "1/3"
+      },
+      {
+        "k": 7,
+        "optimal_s": 4,
+        "tau_star": "8/21",
+        "decimal": 0.380952,
+        "peak_fraction": "4/7",
+        "s1_boundary_tau": "5/42",
+        "s_k_minus_2_tau": "5/14"
+      },
+      {
+        "k": 8,
+        "optimal_s": 5,
+        "tau_star": "5/12",
+        "decimal": 0.416667,
+        "peak_fraction": "5/8",
+        "s1_boundary_tau": "3/28",
+        "s_k_minus_2_tau": "3/8"
+      },
+      {
+        "k": 9,
+        "optimal_s": 6,
+        "tau_star": "4/9",
+        "decimal": 0.444444,
+        "peak_fraction": "2/3",
+        "s1_boundary_tau": "7/72",
+        "s_k_minus_2_tau": "7/18"
+      },
+      {
+        "k": 10,
+        "optimal_s": 7,
+        "tau_star": "7/15",
+        "decimal": 0.466667,
+        "peak_fraction": "7/10",
+        "s1_boundary_tau": "4/45",
+        "s_k_minus_2_tau": "2/5"
+      },
+      {
+        "k": 12,
+        "optimal_s": 8,
+        "tau_star": "1/2",
+        "decimal": 0.5,
+        "peak_fraction": "2/3",
+        "s1_boundary_tau": "5/66",
+        "s_k_minus_2_tau": "5/12"
+      },
+      {
+        "k": 16,
+        "optimal_s": 12,
+        "tau_star": "9/16",
+        "decimal": 0.5625,
+        "peak_fraction": "3/4",
+        "s1_boundary_tau": "7/120",
+        "s_k_minus_2_tau": "7/16"
+      },
+      {
+        "k": 25,
+        "optimal_s": 20,
+        "tau_star": "16/25",
+        "decimal": 0.64,
+        "peak_fraction": "4/5",
+        "s1_boundary_tau": "23/600",
+        "s_k_minus_2_tau": "23/50"
+      },
+      {
+        "k": 100,
+        "optimal_s": 90,
+        "tau_star": "81/100",
+        "decimal": 0.81,
+        "peak_fraction": "9/10",
+        "s1_boundary_tau": "49/4950",
+        "s_k_minus_2_tau": "49/100"
+      }
+    ],
+    "concrete_k5_3block_size": 37
+  },
+  "D37": {
+    "title": "Exact Three-Scale Curvature Telescoping Law & Symmetric-Split Zero-Tearing Rigidity",
+    "verified": true,
+    "exact_Q3_1_to_10": {
+      "1": "3/4",
+      "2": "8/9",
+      "3": "3/4",
+      "4": "3/2",
+      "5": "36/25",
+      "6": "10/9",
+      "7": "11/16",
+      "8": "13/16",
+      "9": "35/32",
+      "10": "25/27"
+    }
+  },
+  "D38": {
+    "title": "Universal Szekeres Klein-Bottle Immunity Theorem (All T_m, m >= 1)",
+    "verified": true,
+    "verified_crystals": [
+      {
+        "m": 1,
+        "N_m": 2,
+        "size": 2,
+        "klein_bottle_free": true
+      },
+      {
+        "m": 2,
+        "N_m": 5,
+        "size": 4,
+        "klein_bottle_free": true
+      },
+      {
+        "m": 3,
+        "N_m": 14,
+        "size": 8,
+        "klein_bottle_free": true
+      },
+      {
+        "m": 4,
+        "N_m": 41,
+        "size": 16,
+        "klein_bottle_free": true
+      },
+      {
+        "m": 5,
+        "N_m": 122,
+        "size": 32,
+        "klein_bottle_free": true
+      },
+      {
+        "m": 6,
+        "N_m": 365,
+        "size": 64,
+        "klein_bottle_free": true
+      }
+    ]
+  },
+  "D39": {
+    "title": "Impartial 3-AP Placement Game Reflection Symmetry, Center-Mirror Poisoning & Nimbers",
+    "verified": true,
+    "exact_nimbers_N1_to_9": {
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 1,
+      "5": 1,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0
+    }
+  },
+  "D40": {
+    "title": "Maker-Breaker +1-Monotonicity vs Avoider-Enforcer +2-Monotonicity & Strict +1-Failure",
+    "verified": true,
+    "AE_k3_outcomes_N3_to_8": {
+      "3": "AV",
+      "4": "AV",
+      "5": "ENF",
+      "6": "AV",
+      "7": "ENF",
+      "8": "ENF"
+    }
+  },
+  "D41": {
+    "title": "Complete Linear-Window Classification (1 <= N <= 2k-1) & Exact N=2k-1 Parity Fracture",
+    "verified": true,
+    "parity_fracture_k3_to_10": [
+      {
+        "k": 3,
+        "N": 5,
+        "r_k_2k_minus_1": 4,
+        "parity": "odd"
+      },
+      {
+        "k": 4,
+        "N": 7,
+        "r_k_2k_minus_1": 5,
+        "parity": "even"
+      },
+      {
+        "k": 5,
+        "N": 9,
+        "r_k_2k_minus_1": 8,
+        "parity": "odd"
+      },
+      {
+        "k": 6,
+        "N": 11,
+        "r_k_2k_minus_1": 9,
+        "parity": "even"
+      },
+      {
+        "k": 7,
+        "N": 13,
+        "r_k_2k_minus_1": 12,
+        "parity": "odd"
+      },
+      {
+        "k": 8,
+        "N": 15,
+        "r_k_2k_minus_1": 13,
+        "parity": "even"
+      },
+      {
+        "k": 9,
+        "N": 17,
+        "r_k_2k_minus_1": 16,
+        "parity": "odd"
+      },
+      {
+        "k": 10,
+        "N": 19,
+        "r_k_2k_minus_1": 17,
+        "parity": "even"
+      }
+    ]
+  },
+  "D42": {
+    "title": "Mahaney Linear-Sparsity Certificate & Disjoint-Matching Hypergraph Container Bound",
+    "verified": true,
+    "container_comparison": [
+      {
+        "N": 3,
+        "exact_I3": 7,
+        "container_bound": 7,
+        "trivial_2N": 8
+      },
+      {
+        "N": 6,
+        "exact_I3": 40,
+        "container_bound": 49,
+        "trivial_2N": 64
+      },
+      {
+        "N": 9,
+        "exact_I3": 169,
+        "container_bound": 343,
+        "trivial_2N": 512
+      },
+      {
+        "N": 12,
+        "exact_I3": 705,
+        "container_bound": 2401,
+        "trivial_2N": 4096
+      }
+    ]
+  },
+  "D43": {
+    "title": "Exponential Exchange Anti-Monotonicity Amplification & Degree-5 FKG/Janson Maximality",
+    "verified": true,
+    "L8_triples_and_I3": [
+      9,
+      125
+    ],
+    "R8_triples_and_I3": [
+      8,
+      124
+    ],
+    "exact_ratio_per_block": "125/124",
+    "c_interval": "(1/6, 1/5)"
+  },
+  "D44": {
+    "title": "Deterministic Stride-Fiber Random-Host Super-Density Magnification & Alteration Bound",
+    "verified": true,
+    "sparse_host_density_m5": "4/5",
+    "full_interval_density_N41": "16/41"
+  },
+  "D45": {
+    "title": "Homogeneous-Polynomial p-Adic Lifting & Kamae-Mendes France Non-Intersective Obstruction",
+    "verified": true,
+    "non_intersective_poly": "z^2 + 1",
+    "positive_density_witness": "3*N (density 1/3, zero hits)"
+  },
+  "D46": {
+    "title": "Exact L^{2m}-Sphere Strict Convexity & Euclidean p=2 Shell-Count Optimality Theorem",
+    "verified": true,
+    "shell_comparison_n5_d6": [
+      {
+        "m": 1,
+        "p": 2,
+        "shells_n5_d6": 126
+      },
+      {
+        "m": 2,
+        "p": 4,
+        "shells_n5_d6": 3126
+      },
+      {
+        "m": 3,
+        "p": 6,
+        "shells_n5_d6": 78126
+      },
+      {
+        "m": 4,
+        "p": 8,
+        "shells_n5_d6": 1953126
+      },
+      {
+        "m": 5,
+        "p": 10,
+        "shells_n5_d6": 48828126
+      }
+    ]
+  },
+  "D47": {
+    "title": "Universal Pair-Sum Collision Ceiling & Midpoint-Exclusion Law",
+    "verified": true,
+    "N20_opt_size": 9,
+    "N20_max_pair_sum_mult": 3,
+    "even_midpoint_zeros_verified": 9
+  },
+  "D48": {
+    "title": "Exact AGL(1, F_p) Cross-Ratio Orbit Completeness & p(p-1)x Lasserre-3 Compression",
+    "verified": true,
+    "compression_table": [
+      {
+        "p": 5,
+        "ordered_triples": 60,
+        "AGL1_orbits": 3,
+        "compression_factor": 20
+      },
+      {
+        "p": 7,
+        "ordered_triples": 210,
+        "AGL1_orbits": 5,
+        "compression_factor": 42
+      },
+      {
+        "p": 11,
+        "ordered_triples": 990,
+        "AGL1_orbits": 9,
+        "compression_factor": 110
+      },
+      {
+        "p": 13,
+        "ordered_triples": 1716,
+        "AGL1_orbits": 11,
+        "compression_factor": 156
+      },
+      {
+        "p": 17,
+        "ordered_triples": 4080,
+        "AGL1_orbits": 15,
+        "compression_factor": 272
+      },
+      {
+        "p": 101,
+        "ordered_triples": 999900,
+        "AGL1_orbits": 99,
+        "compression_factor": 10100
+      }
+    ]
+  },
+  "D49": {
+    "title": "Exact Bose-Chowla B_h-Set Polynomial Ceiling vs k-AP-Free Hierarchy Separation",
+    "verified": true,
+    "singer_sidon_13": [
+      0,
+      1,
+      3,
+      9
+    ],
+    "distinct_2sums": 10
+  },
+  "D50": {
+    "title": "Grand Six-Pillar Omni-Domain Synthesis & Unification Master Theorem for Erdos #142",
+    "verified": true,
+    "sub_discoveries_verified": 49,
+    "total_discoveries_verified": 50,
+    "erdos_142_asymptotic_status": "OPEN (explicit epistemic honesty)",
+    "elapsed_sec": 0.267
+  }
+}
