@@ -11,6 +11,17 @@ authors:
     affiliation: "Independent Researcher, Spokane, Washington, USA"
 version: "1.0.0"
 date-released: "2026-12-14"
+doi: "10.5281/zenodo.25224624"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25224624"
+    description: "Zenodo v1.0.0 version DOI"
+  - type: doi
+    value: "10.5281/zenodo.25224623"
+    description: "Zenodo concept DOI (all versions)"
+  - type: swh
+    value: "swh:1:snp:d4221794b97bafa9200f84c3a32fdde53a434dc4"
+    description: "Software Heritage full repository snapshot SWHID"
 license: "Apache-2.0"
 repository-code: "https://github.com/0thernes/erdos-142-fifty-omni-frontier-discoveries"
 url: "https://0thernes.art"

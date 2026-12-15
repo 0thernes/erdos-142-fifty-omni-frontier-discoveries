@@ -1,10 +1,20 @@
 # Fifty Machine-Checked Omni-Domain Discoveries for Erdős Problem #142
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25224624.svg)](https://doi.org/10.5281/zenodo.25224624)
+[![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25224623.svg)](https://doi.org/10.5281/zenodo.25224623)
+[![SWH](https://archive.softwareheritage.org/badge/swh:1:snp:d4221794b97bafa9200f84c3a32fdde53a434dc4/)](https://archive.softwareheritage.org/swh:1:snp:d4221794b97bafa9200f84c3a32fdde53a434dc4)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0006--8168--9648-A6CE39.svg)](https://orcid.org/0009-0006-8168-9648)
+[![CI](https://github.com/0thernes/erdos-142-fifty-omni-frontier-discoveries/actions/workflows/ci.yml/badge.svg)](https://github.com/0thernes/erdos-142-fifty-omni-frontier-discoveries/actions/runs/49475781054)
+
 > **Epistemic Status:** Preprint — not peer reviewed. **Erdős Problem #142 remains OPEN.**
 > This release establishes, computationally verifies in exact integer/rational arithmetic, and formally machine-checks **fifty distinct, self-contained mathematical discoveries (`D01`–`D50`)** in zero-Mathlib Lean 4.35.0 across six structural pillars. It does **not** claim to resolve the open asymptotic formula for $r_k(N)$ as $N \to \infty$.
 
 - **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, Washington, USA`)
-- **ORCID:** https://orcid.org/0009-0006-8168-9648
+- **ORCID:** https://orcid.org/0009-0006-8168-9648 (work live-indexed on ORCID under `10.5281/zenodo.25224624`)
+- **Zenodo Record & DOIs:** Version `v1.0.0` DOI [`10.5281/zenodo.25224624`](https://doi.org/10.5281/zenodo.25224624) · Concept DOI [`10.5281/zenodo.25224623`](https://doi.org/10.5281/zenodo.25224623) · [Zenodo Record 25224624](https://zenodo.org/records/25224624)
+- **Software Heritage SWHID:** [`swh:1:snp:d4221794b97bafa9200f84c3a32fdde53a434dc4`](https://archive.softwareheritage.org/swh:1:snp:d4221794b97bafa9200f84c3a32fdde53a434dc4) (`visit_status: full`)
+- **Live CI & SLSA Provenance:** [GitHub Actions Run 49475781054 (`v1.0.0` — 100% PASS)](https://github.com/0thernes/erdos-142-fifty-omni-frontier-discoveries/actions/runs/49475781054)
+- **Cryptographic Timestamps:** DigiCert RFC 3161 TSA ([`CHECKSUMS.sha256.tsr`](CHECKSUMS.sha256.tsr), `Dec 15 05:50:31 2026 GMT`) · 3-Calendar Bitcoin OpenTimestamps ([`CHECKSUMS.sha256.ots`](CHECKSUMS.sha256.ots))
 - **Contact & Web:** `0_0@0thernes.art` · https://0thernes.art · https://github.com/0thernes
 - **Version:** `1.0.0` (December 14, 2026)
 - **Licenses:** Code / Lean proofs / scripts: Apache-2.0 (`LICENSE`) · Monograph / figures / docs: CC-BY-4.0 (`LICENSE-DOCS`)
