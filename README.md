@@ -6,17 +6,17 @@
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--8168--9648-A6CE39.svg)](https://orcid.org/0009-0006-8168-9648)
 [![CI](https://github.com/0thernes/erdos-142-fifty-omni-frontier-discoveries/actions/workflows/ci.yml/badge.svg)](https://github.com/0thernes/erdos-142-fifty-omni-frontier-discoveries/actions/runs/49475781054)
 
-> **Epistemic Status:** Preprint — not peer reviewed. **Erdős Problem #142 remains OPEN.**
-> This release establishes, computationally verifies in exact integer/rational arithmetic, and formally machine-checks **fifty distinct, self-contained mathematical discoveries (`D01`–`D50`)** in zero-Mathlib Lean 4.35.0 across six structural pillars. It does **not** claim to resolve the open asymptotic formula for $r_k(N)$ as $N \to \infty$.
+> **Research status** · Unrefereed preprint. **Erdős Problem #142 remains open.**
+> The study records fifty numbered results (`D01`–`D50`). Evaluate the [formal statements](lean/Solution.lean), [computations](scripts/verify_all_50.py) and [limitations](LIMITATIONS.md) separately. A passing build does not establish novelty.
 
 - **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, Washington, USA`)
 - **ORCID:** https://orcid.org/0009-0006-8168-9648 (work live-indexed on ORCID under `10.5281/zenodo.25224624`)
 - **Zenodo Record & DOIs:** Version `v1.0.0` DOI [`10.5281/zenodo.25224624`](https://doi.org/10.5281/zenodo.25224624) · Concept DOI [`10.5281/zenodo.25224623`](https://doi.org/10.5281/zenodo.25224623) · [Zenodo Record 25224624](https://zenodo.org/records/25224624)
 - **Software Heritage SWHID:** [`swh:1:snp:d4221794b97bafa9200f84c3a32fdde53a434dc4`](https://archive.softwareheritage.org/swh:1:snp:d4221794b97bafa9200f84c3a32fdde53a434dc4) (`visit_status: full`)
-- **Live CI & SLSA Provenance:** [GitHub Actions Run 49475781054 (`v1.0.0` — 100% PASS)](https://github.com/0thernes/erdos-142-fifty-omni-frontier-discoveries/actions/runs/49475781054)
-- **Cryptographic Timestamps:** DigiCert RFC 3161 TSA ([`CHECKSUMS.sha256.tsr`](CHECKSUMS.sha256.tsr), `Dec 15 05:50:31 2026 GMT`) · 3-Calendar Bitcoin OpenTimestamps ([`CHECKSUMS.sha256.ots`](CHECKSUMS.sha256.ots))
+- **Historical CI and provenance** · [GitHub Actions Run 49475781054 (`v1.0.0` — 100% PASS)](https://github.com/0thernes/erdos-142-fifty-omni-frontier-discoveries/actions/runs/49475781054)
+- **Historical timestamps** · The [RFC 3161 response](CHECKSUMS.sha256.tsr) reports a SHA-256 imprint matching the [earlier list](history/36b07d2f/CHECKSUMS.sha256) after reconstructing CRLF line endings. It does not authenticate the current checkout or the v1.0.1 list. The [OpenTimestamps file](CHECKSUMS.sha256.ots) is preserved without a claim of Bitcoin confirmation. See [reproduction and limits](REPLICATION.md#historical-timestamps).
 - **Contact & Web:** `0_0@0thernes.art` · https://0thernes.art · https://github.com/0thernes
-- **Version:** `1.0.0` (December 14, 2026)
+- **Cited edition** · `1.0.0` (December 14, 2026). Use the full Git commit to identify later revisions.
 - **Licenses:** Code / Lean proofs / scripts: Apache-2.0 (`LICENSE`) · Monograph / figures / docs: CC-BY-4.0 (`LICENSE-DOCS`)
 
 ---
@@ -28,11 +28,12 @@
 | **Frozen AMS-LaTeX Preprint PDF** | [`dist/Donahue_2026_Erdos142_Fifty_OmniFrontier_Discoveries.pdf`](dist/Donahue_2026_Erdos142_Fifty_OmniFrontier_Discoveries.pdf) | 16 pages, 0 overfull hboxes, 0 undefined refs/citations, 4 300-DPI figures, visually inspected page by page |
 | **Clean-Room arXiv Source Tarball** | [`dist/arxiv_submission.tar.gz`](dist/arxiv_submission.tar.gz) | Byte-for-byte identical clean-room Tectonic build (`1,512,116` bytes) |
 | **Zero-Mathlib Lean 4.35.0 Proof Suite** | [`lean/`](lean/) | `Challenge.lean` (470 lines, 24.8 KiB), `Solution.lean` (`D01`–`D50`), `NonVacuity.lean` (16 witnesses), `AdversarialTests.lean` (12 counterexamples) |
-| **Multi-Kernel Verification Receipt** | [`data/six_kernel_audit.json`](data/six_kernel_audit.json) | **5/5 ABI-compatible kernels PASSED** across all 3 modules (`Solution`, `NonVacuity`, `AdversarialTests`) + honest R7 note for `lean4lean.exe` |
+| **Multi-Kernel Verification Receipt** | [`data/six_kernel_audit.json`](data/six_kernel_audit.json) | The saved receipt reports **five successful verification modes** across all three modules (`Solution`, `NonVacuity`, `AdversarialTests`) and an ABI mismatch for `lean4lean.exe`. Some modes share the Lean kernel. |
 | **Live Negative Tamper Receipt** | [`data/tamper_test_result.json`](data/tamper_test_result.json) | **4/4 PASSED** (two false theorems rejected, `sorryAx` detected, rogue axiom detected) |
 | **Independent Exact-Arithmetic Oracle** | [`scripts/verify_all_50.py`](scripts/verify_all_50.py) → [`data/omni50_oracle_results.json`](data/omni50_oracle_results.json) | **50/50 discoveries verified** in exact Python `int`/`Fraction` arithmetic |
 | **Automated Pytest Suite** | [`tests/test_50_discoveries.py`](tests/test_50_discoveries.py) | **65/65 PASSED** (regression, negative, property, differential, static Lean hygiene, axiom log, multi-kernel audit) |
-| **Cryptographic Seal** | [`CHECKSUMS.sha256`](CHECKSUMS.sha256) | SHA-256 manifest covering all frozen Lean sources, scripts, receipts, figures, PDF, and arXiv tarball |
+| **Current file inventory** | [MANIFEST.sha256](MANIFEST.sha256) | Covers every tracked file except itself, including [the selected-file list](CHECKSUMS.sha256), the historical lists and both timestamp files. |
+| **Release inventory** | [v1.0.1 list](history/v1.0.1/CHECKSUMS.sha256) | Preserved byte for byte. Check these hashes against the [tagged files](https://github.com/0thernes/erdos-142-fifty-omni-frontier-discoveries/tree/e0f913288d1450d7c71da4ac853864976587c86e). |
 
 ---
 
@@ -129,9 +130,10 @@ info: VerifyAxioms.lean:73:0: 'Solution.D50' depends on axioms: [propext, Classi
 
 ## Quick Verification
 
+[Check the clean checkout](REPLICATION.md#current-file-integrity) before running commands that regenerate receipts. Run the following from the repository root.
+
 ```bash
-cd lean && lake build
-cd lean && lake env lean VerifyAxioms.lean
+(cd lean && lake build && lake env lean VerifyAxioms.lean)
 python scripts/test_tamper.py
 python scripts/verify_all_50.py
 python -m pytest tests/test_50_discoveries.py -v
